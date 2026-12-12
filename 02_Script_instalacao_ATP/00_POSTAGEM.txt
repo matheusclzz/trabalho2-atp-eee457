@@ -1,0 +1,1 @@
+Script do professor para instalar/configurar o ATP no Windows (ver INSTALACAO.md).

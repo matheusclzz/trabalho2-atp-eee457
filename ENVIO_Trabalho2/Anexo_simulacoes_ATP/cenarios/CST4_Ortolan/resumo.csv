@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CST4_Ortolan,sem_linha_PRINCIPAL,e,A,Pocos,aberto,2.0075,B,29.1667,25,1.9287
+CST4_Ortolan,sem_linha_PRINCIPAL,e,A,Pocos,fonte,1.8689,B,23.6667,14,1.7954
+CST4_Ortolan,sem_linha_PRINCIPAL,e,B,Itajuba,aberto,2.2305,A,25.1667,17,2.1842
+CST4_Ortolan,sem_linha_PRINCIPAL,e,B,Itajuba,fonte,2.1209,B,23.1667,13,2.0766
+CST4_Ortolan,sem_linha_PRINCIPAL,f,A,Pocos,aberto,2.8913,C,28.1667,23,2.7064
+CST4_Ortolan,sem_linha_PRINCIPAL,f,A,Pocos,fonte,2.6005,C,20.6667,8,2.4166
+CST4_Ortolan,sem_linha_PRINCIPAL,f,B,Itajuba,aberto,3.2431,C,27.6667,22,2.954
+CST4_Ortolan,sem_linha_PRINCIPAL,f,B,Itajuba,fonte,2.9792,C,20.1667,7,2.7162

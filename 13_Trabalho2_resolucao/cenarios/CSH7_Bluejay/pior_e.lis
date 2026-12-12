@@ -1,0 +1,788 @@
+   ---   932   cards of disk file read into card cache cells  1   onward.
+ <===> Done with  "/"-card sorting by data class.    Remember that the source file appears different from interpreted input data.
+Alternative Transients Program (ATP), Salford 80386 translation.  All rights reserved by Can/Am user group of Portland, Oregon, USA.
+ Date (dd-mth-yy) and time of day (hh.mm.ss) = 12-Dec-26  19:24:04    Name of disk plot file is  e_23.pl4
+Consult the 860-page ATP Rule Book of the Can/Am EMTP User Group in Portland,  Oregon, USA.  Source code date is 13 March 2019.
+Size of LABCOM tables = 345787 Kilobytes.  VARDIM List Sizes follow:   100K  120K  500K  20K  2000K  50K  200K
+ 2000K  10K  16K  3K  12K 1000K  2K 2000K  3200  360  1016 2000K 2000K  12K 1000K 2000K  36  240K 2000K  100K 2000K91170K  39  300K
+--------------------------------------------------+--------------------------------------------------------------------------------
+Descriptive interpretation of input data cards.   |  Input data card images are shown below, all 80 columns, character by character
+                                                  0         1         2         3         4         5         6         7         8
+                                                  012345678901234567890123456789012345678901234567890123456789012345678901234567890
+--------------------------------------------------+--------------------------------------------------------------------------------
+Comment card.   Card index = 1.                   |C data:e_23.atp
+Marker card preceding new EMTP data case.         |BEGIN NEW DATA CASE
+Comment card.   Card index = 3.                   |C T2 EEE457 - LT 500 kV Pocos de Caldas (102) - Itajuba (1503), gerado por monta
+Do not lump R for constant-parameter distributed. |EXACT PHASOR EQUIVALENT
+Comment card.   Card index = 5.                   |C $DUMMY, XYZ000
+Comment card.   Card index = 6.                   |C  dT  >< Tmax >< Xopt >< Copt ><Epsiln>
+Misc. data.     2.000E-06   2.000E-01   0.000E+00 |0.0000020.200000                  1.E-12
+Misc. data.   1000    5  1  1  0  0  0  1  0  0   |    1000       5       1       1       0       0       0       1       0
+1st of coupled R-L.   6.79150E+01  1.18604E+00    |51AFONTAAPOCSA            67.915 1186.038551
+2nd coil. 7.388E+00 3.177E-01 0.000E+00 0.000E+00 |52AFONTBAPOCSB            7.3876  317.683877
+Zca, Zcc= 2.018E+01 2.895E-01 2.756E+01 6.071E-01 |53AFONTCAPOCSC
+1st of coupled R-L.   1.16390E+02  1.67015E+00    |51BFONTABITAJA            116.39 1670.153405
+2nd coil. 1.092E+01 4.422E-01 0.000E+00 0.000E+00 |52BFONTBBITAJB            10.918  442.198746
+Zca, Zcc= 3.516E+01 4.093E-01 4.608E+01 8.515E-01 |53BFONTCBITAJC
+Comment card.   Card index = 15.                  |C CSH7 Bluejay trecho 1 (23.333 km, ABC)
+Comment card.   Card index = 16.                  |C  <++++++>  Cards punched by support routine on  12-Dec-26  19:18:49  <++++++>
+Comment card.   Card index = 17.                  |C     ***** UNTRANSPOSED JMARTI line segment ******
+Comment card.   Card index = 18.                  |C JMARTI SETUP
+Comment card.   Card index = 19.                  |C $ERASE
+Comment card.   Card index = 20.                  |C BRANCH  APLTXAAT071AAPLTXBAT071BAPLTXCAT071C
+Comment card.   Card index = 21.                  |C LINE CONSTANTS
+Comment card.   Card index = 22.                  |C METRIC
+Comment card.   Card index = 23.                  |C   1.3750  0.0571 4           3.196   -5.45    36.8    14.2
+Comment card.   Card index = 24.                  |C   1.3750  0.0571 4           3.196   -7.55    36.8    14.2
+Comment card.   Card index = 25.                  |C   1.3750  0.0571 4           3.196  -5.975    38.1    15.5
+Comment card.   Card index = 26.                  |C   1.3750  0.0571 4           3.196  -7.025    38.1    15.5
+Comment card.   Card index = 27.                  |C   1.3750  0.0571 4           3.196  -5.975    35.5    12.9
+Comment card.   Card index = 28.                  |C   1.3750  0.0571 4           3.196  -7.025    35.5    12.9
+Comment card.   Card index = 29.                  |C   2.3750  0.0571 4           3.196     .48    36.8    14.2
+Comment card.   Card index = 30.                  |C   2.3750  0.0571 4           3.196    -.48    36.8    14.2
+Comment card.   Card index = 31.                  |C   2.3750  0.0571 4           3.196     .24  37.495  14.895
+Comment card.   Card index = 32.                  |C   2.3750  0.0571 4           3.196    -.24  37.495  14.895
+Comment card.   Card index = 33.                  |C   2.3750  0.0571 4           3.196     .24  36.105  13.505
+Comment card.   Card index = 34.                  |C   2.3750  0.0571 4           3.196    -.24  36.105  13.505
+Comment card.   Card index = 35.                  |C   3.3750  0.0571 4           3.196    7.55    36.8    14.2
+Comment card.   Card index = 36.                  |C   3.3750  0.0571 4           3.196    5.45    36.8    14.2
+Comment card.   Card index = 37.                  |C   3.3750  0.0571 4           3.196   7.025    38.1    15.5
+Comment card.   Card index = 38.                  |C   3.3750  0.0571 4           3.196   5.975    38.1    15.5
+Comment card.   Card index = 39.                  |C   3.3750  0.0571 4           3.196   7.025    35.5    12.9
+Comment card.   Card index = 40.                  |C   3.3750  0.0571 4           3.196   5.975    35.5    12.9
+Comment card.   Card index = 41.                  |C   0   .5    .698 4            1.33    -15.    45.8   27.72
+Comment card.   Card index = 42.                  |C   0   .5  4.1889 4            .914     15.    45.8   27.72
+Comment card.   Card index = 43.                  |C BLANK CARD ENDING CONDUCTOR CARDS
+Comment card.   Card index = 44.                  |C     1.E3       60.                           23.3333                 1
+Comment card.   Card index = 45.                  |C     1.E3       60.                           23.3333                 1
+Comment card.   Card index = 46.                  |C     1.E3      0.01                           23.3333         8 10    1
+Comment card.   Card index = 47.                  |C BLANK CARD ENDING FREQUENCY CARDS
+Comment card.   Card index = 48.                  |C BLANK CARD ENDING LINE CONSTANT
+Comment card.   Card index = 49.                  |C DEFAULT
+J. Marti line, mode  1   parameters begin.        |-1APLTXAAT071A                2.  0.00              -2 3
+J. Marti line, mode  2   parameters begin.        |-2APLTXBAT071B                2.  0.00              -2 3
+J. Marti line, mode  3   parameters begin.        |-3APLTXCAT071C                2.  0.00              -2 3
+TR(1,1 )...  0.642 0.716-0.407                    |  0.64209821  0.71561315 -0.40693343
+TI(1,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(2,1 )...  0.353 0.003 0.817                    |  0.35255614  0.00342458  0.81725375
+TI(2,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(3,1 )...  0.681-0.698-0.408                    |  0.68074523 -0.69848843 -0.40804594
+TI(3,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+Comment card.   Card index = 123.                 |C CSH7 Bluejay trecho 2 (46.667 km, BCA)
+Comment card.   Card index = 124.                 |C  <++++++>  Cards punched by support routine on  12-Dec-26  19:18:49  <++++++>
+Comment card.   Card index = 125.                 |C     ***** UNTRANSPOSED JMARTI line segment ******
+Comment card.   Card index = 126.                 |C JMARTI SETUP
+Comment card.   Card index = 127.                 |C $ERASE
+Comment card.   Card index = 128.                 |C BRANCH  AT071BAT072BAT071CAT072CAT071AAT072A
+Comment card.   Card index = 129.                 |C LINE CONSTANTS
+Comment card.   Card index = 130.                 |C METRIC
+Comment card.   Card index = 131.                 |C   1.3750  0.0571 4           3.196   -5.45    36.8    14.2
+Comment card.   Card index = 132.                 |C   1.3750  0.0571 4           3.196   -7.55    36.8    14.2
+Comment card.   Card index = 133.                 |C   1.3750  0.0571 4           3.196  -5.975    38.1    15.5
+Comment card.   Card index = 134.                 |C   1.3750  0.0571 4           3.196  -7.025    38.1    15.5
+Comment card.   Card index = 135.                 |C   1.3750  0.0571 4           3.196  -5.975    35.5    12.9
+Comment card.   Card index = 136.                 |C   1.3750  0.0571 4           3.196  -7.025    35.5    12.9
+Comment card.   Card index = 137.                 |C   2.3750  0.0571 4           3.196     .48    36.8    14.2
+Comment card.   Card index = 138.                 |C   2.3750  0.0571 4           3.196    -.48    36.8    14.2
+Comment card.   Card index = 139.                 |C   2.3750  0.0571 4           3.196     .24  37.495  14.895
+Comment card.   Card index = 140.                 |C   2.3750  0.0571 4           3.196    -.24  37.495  14.895
+Comment card.   Card index = 141.                 |C   2.3750  0.0571 4           3.196     .24  36.105  13.505
+Comment card.   Card index = 142.                 |C   2.3750  0.0571 4           3.196    -.24  36.105  13.505
+Comment card.   Card index = 143.                 |C   3.3750  0.0571 4           3.196    7.55    36.8    14.2
+Comment card.   Card index = 144.                 |C   3.3750  0.0571 4           3.196    5.45    36.8    14.2
+Comment card.   Card index = 145.                 |C   3.3750  0.0571 4           3.196   7.025    38.1    15.5
+Comment card.   Card index = 146.                 |C   3.3750  0.0571 4           3.196   5.975    38.1    15.5
+Comment card.   Card index = 147.                 |C   3.3750  0.0571 4           3.196   7.025    35.5    12.9
+Comment card.   Card index = 148.                 |C   3.3750  0.0571 4           3.196   5.975    35.5    12.9
+Comment card.   Card index = 149.                 |C   0   .5    .698 4            1.33    -15.    45.8   27.72
+Comment card.   Card index = 150.                 |C   0   .5  4.1889 4            .914     15.    45.8   27.72
+Comment card.   Card index = 151.                 |C BLANK CARD ENDING CONDUCTOR CARDS
+Comment card.   Card index = 152.                 |C     1.E3       60.                           46.6667                 1
+Comment card.   Card index = 153.                 |C     1.E3       60.                           46.6667                 1
+Comment card.   Card index = 154.                 |C     1.E3      0.01                           46.6667         8 10    1
+Comment card.   Card index = 155.                 |C BLANK CARD ENDING FREQUENCY CARDS
+Comment card.   Card index = 156.                 |C BLANK CARD ENDING LINE CONSTANT
+Comment card.   Card index = 157.                 |C DEFAULT
+J. Marti line, mode  1   parameters begin.        |-1AT071BAT072B                2.  0.00              -2 3
+J. Marti line, mode  2   parameters begin.        |-2AT071CAT072C                2.  0.00              -2 3
+J. Marti line, mode  3   parameters begin.        |-3AT071AAT072A                2.  0.00              -2 3
+TR(1,1 )...  0.642 0.716-0.407                    |  0.64209821  0.71561315 -0.40693343
+TI(1,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(2,1 )...  0.353 0.003 0.817                    |  0.35255614  0.00342458  0.81725375
+TI(2,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(3,1 )...  0.681-0.698-0.408                    |  0.68074523 -0.69848843 -0.40804594
+TI(3,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+Comment card.   Card index = 239.                 |C CSH7 Bluejay trecho 3 (46.667 km, CAB)
+Comment card.   Card index = 240.                 |C  <++++++>  Cards punched by support routine on  12-Dec-26  19:18:49  <++++++>
+Comment card.   Card index = 241.                 |C     ***** UNTRANSPOSED JMARTI line segment ******
+Comment card.   Card index = 242.                 |C JMARTI SETUP
+Comment card.   Card index = 243.                 |C $ERASE
+Comment card.   Card index = 244.                 |C BRANCH  AT072CAT073CAT072AAT073AAT072BAT073B
+Comment card.   Card index = 245.                 |C LINE CONSTANTS
+Comment card.   Card index = 246.                 |C METRIC
+Comment card.   Card index = 247.                 |C   1.3750  0.0571 4           3.196   -5.45    36.8    14.2
+Comment card.   Card index = 248.                 |C   1.3750  0.0571 4           3.196   -7.55    36.8    14.2
+Comment card.   Card index = 249.                 |C   1.3750  0.0571 4           3.196  -5.975    38.1    15.5
+Comment card.   Card index = 250.                 |C   1.3750  0.0571 4           3.196  -7.025    38.1    15.5
+Comment card.   Card index = 251.                 |C   1.3750  0.0571 4           3.196  -5.975    35.5    12.9
+Comment card.   Card index = 252.                 |C   1.3750  0.0571 4           3.196  -7.025    35.5    12.9
+Comment card.   Card index = 253.                 |C   2.3750  0.0571 4           3.196     .48    36.8    14.2
+Comment card.   Card index = 254.                 |C   2.3750  0.0571 4           3.196    -.48    36.8    14.2
+Comment card.   Card index = 255.                 |C   2.3750  0.0571 4           3.196     .24  37.495  14.895
+Comment card.   Card index = 256.                 |C   2.3750  0.0571 4           3.196    -.24  37.495  14.895
+Comment card.   Card index = 257.                 |C   2.3750  0.0571 4           3.196     .24  36.105  13.505
+Comment card.   Card index = 258.                 |C   2.3750  0.0571 4           3.196    -.24  36.105  13.505
+Comment card.   Card index = 259.                 |C   3.3750  0.0571 4           3.196    7.55    36.8    14.2
+Comment card.   Card index = 260.                 |C   3.3750  0.0571 4           3.196    5.45    36.8    14.2
+Comment card.   Card index = 261.                 |C   3.3750  0.0571 4           3.196   7.025    38.1    15.5
+Comment card.   Card index = 262.                 |C   3.3750  0.0571 4           3.196   5.975    38.1    15.5
+Comment card.   Card index = 263.                 |C   3.3750  0.0571 4           3.196   7.025    35.5    12.9
+Comment card.   Card index = 264.                 |C   3.3750  0.0571 4           3.196   5.975    35.5    12.9
+Comment card.   Card index = 265.                 |C   0   .5    .698 4            1.33    -15.    45.8   27.72
+Comment card.   Card index = 266.                 |C   0   .5  4.1889 4            .914     15.    45.8   27.72
+Comment card.   Card index = 267.                 |C BLANK CARD ENDING CONDUCTOR CARDS
+Comment card.   Card index = 268.                 |C     1.E3       60.                           46.6667                 1
+Comment card.   Card index = 269.                 |C     1.E3       60.                           46.6667                 1
+Comment card.   Card index = 270.                 |C     1.E3      0.01                           46.6667         8 10    1
+Comment card.   Card index = 271.                 |C BLANK CARD ENDING FREQUENCY CARDS
+Comment card.   Card index = 272.                 |C BLANK CARD ENDING LINE CONSTANT
+Comment card.   Card index = 273.                 |C DEFAULT
+J. Marti line, mode  1   parameters begin.        |-1AT072CAT073C                2.  0.00              -2 3
+J. Marti line, mode  2   parameters begin.        |-2AT072AAT073A                2.  0.00              -2 3
+J. Marti line, mode  3   parameters begin.        |-3AT072BAT073B                2.  0.00              -2 3
+TR(1,1 )...  0.642 0.716-0.407                    |  0.64209821  0.71561315 -0.40693343
+TI(1,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(2,1 )...  0.353 0.003 0.817                    |  0.35255614  0.00342458  0.81725375
+TI(2,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(3,1 )...  0.681-0.698-0.408                    |  0.68074523 -0.69848843 -0.40804594
+TI(3,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+Comment card.   Card index = 355.                 |C CSH7 Bluejay trecho 4 (23.333 km, ABC)
+Comment card.   Card index = 356.                 |C  <++++++>  Cards punched by support routine on  12-Dec-26  19:18:50  <++++++>
+Comment card.   Card index = 357.                 |C     ***** UNTRANSPOSED JMARTI line segment ******
+Comment card.   Card index = 358.                 |C JMARTI SETUP
+Comment card.   Card index = 359.                 |C $ERASE
+Comment card.   Card index = 360.                 |C BRANCH  AT073AAIABRAAT073BAIABRBAT073CAIABRC
+Comment card.   Card index = 361.                 |C LINE CONSTANTS
+Comment card.   Card index = 362.                 |C METRIC
+Comment card.   Card index = 363.                 |C   1.3750  0.0571 4           3.196   -5.45    36.8    14.2
+Comment card.   Card index = 364.                 |C   1.3750  0.0571 4           3.196   -7.55    36.8    14.2
+Comment card.   Card index = 365.                 |C   1.3750  0.0571 4           3.196  -5.975    38.1    15.5
+Comment card.   Card index = 366.                 |C   1.3750  0.0571 4           3.196  -7.025    38.1    15.5
+Comment card.   Card index = 367.                 |C   1.3750  0.0571 4           3.196  -5.975    35.5    12.9
+Comment card.   Card index = 368.                 |C   1.3750  0.0571 4           3.196  -7.025    35.5    12.9
+Comment card.   Card index = 369.                 |C   2.3750  0.0571 4           3.196     .48    36.8    14.2
+Comment card.   Card index = 370.                 |C   2.3750  0.0571 4           3.196    -.48    36.8    14.2
+Comment card.   Card index = 371.                 |C   2.3750  0.0571 4           3.196     .24  37.495  14.895
+Comment card.   Card index = 372.                 |C   2.3750  0.0571 4           3.196    -.24  37.495  14.895
+Comment card.   Card index = 373.                 |C   2.3750  0.0571 4           3.196     .24  36.105  13.505
+Comment card.   Card index = 374.                 |C   2.3750  0.0571 4           3.196    -.24  36.105  13.505
+Comment card.   Card index = 375.                 |C   3.3750  0.0571 4           3.196    7.55    36.8    14.2
+Comment card.   Card index = 376.                 |C   3.3750  0.0571 4           3.196    5.45    36.8    14.2
+Comment card.   Card index = 377.                 |C   3.3750  0.0571 4           3.196   7.025    38.1    15.5
+Comment card.   Card index = 378.                 |C   3.3750  0.0571 4           3.196   5.975    38.1    15.5
+Comment card.   Card index = 379.                 |C   3.3750  0.0571 4           3.196   7.025    35.5    12.9
+Comment card.   Card index = 380.                 |C   3.3750  0.0571 4           3.196   5.975    35.5    12.9
+Comment card.   Card index = 381.                 |C   0   .5    .698 4            1.33    -15.    45.8   27.72
+Comment card.   Card index = 382.                 |C   0   .5  4.1889 4            .914     15.    45.8   27.72
+Comment card.   Card index = 383.                 |C BLANK CARD ENDING CONDUCTOR CARDS
+Comment card.   Card index = 384.                 |C     1.E3       60.                           23.3333                 1
+Comment card.   Card index = 385.                 |C     1.E3       60.                           23.3333                 1
+Comment card.   Card index = 386.                 |C     1.E3      0.01                           23.3333         8 10    1
+Comment card.   Card index = 387.                 |C BLANK CARD ENDING FREQUENCY CARDS
+Comment card.   Card index = 388.                 |C BLANK CARD ENDING LINE CONSTANT
+Comment card.   Card index = 389.                 |C DEFAULT
+J. Marti line, mode  1   parameters begin.        |-1AT073AAIABRA                2.  0.00              -2 3
+J. Marti line, mode  2   parameters begin.        |-2AT073BAIABRB                2.  0.00              -2 3
+J. Marti line, mode  3   parameters begin.        |-3AT073CAIABRC                2.  0.00              -2 3
+TR(1,1 )...  0.642 0.716-0.407                    |  0.64209821  0.71561315 -0.40693343
+TI(1,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(2,1 )...  0.353 0.003 0.817                    |  0.35255614  0.00342458  0.81725375
+TI(2,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(3,1 )...  0.681-0.698-0.408                    |  0.68074523 -0.69848843 -0.40804594
+TI(3,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+Comment card.   Card index = 463.                 |C CSH7 Bluejay trecho 1 (23.333 km, ABC)
+Comment card.   Card index = 464.                 |C  <++++++>  Cards punched by support routine on  12-Dec-26  19:18:49  <++++++>
+Comment card.   Card index = 465.                 |C     ***** UNTRANSPOSED JMARTI line segment ******
+Comment card.   Card index = 466.                 |C JMARTI SETUP
+Comment card.   Card index = 467.                 |C $ERASE
+Comment card.   Card index = 468.                 |C BRANCH  BPABRABT071ABPABRBBT071BBPABRCBT071C
+Comment card.   Card index = 469.                 |C LINE CONSTANTS
+Comment card.   Card index = 470.                 |C METRIC
+Comment card.   Card index = 471.                 |C   1.3750  0.0571 4           3.196   -5.45    36.8    14.2
+Comment card.   Card index = 472.                 |C   1.3750  0.0571 4           3.196   -7.55    36.8    14.2
+Comment card.   Card index = 473.                 |C   1.3750  0.0571 4           3.196  -5.975    38.1    15.5
+Comment card.   Card index = 474.                 |C   1.3750  0.0571 4           3.196  -7.025    38.1    15.5
+Comment card.   Card index = 475.                 |C   1.3750  0.0571 4           3.196  -5.975    35.5    12.9
+Comment card.   Card index = 476.                 |C   1.3750  0.0571 4           3.196  -7.025    35.5    12.9
+Comment card.   Card index = 477.                 |C   2.3750  0.0571 4           3.196     .48    36.8    14.2
+Comment card.   Card index = 478.                 |C   2.3750  0.0571 4           3.196    -.48    36.8    14.2
+Comment card.   Card index = 479.                 |C   2.3750  0.0571 4           3.196     .24  37.495  14.895
+Comment card.   Card index = 480.                 |C   2.3750  0.0571 4           3.196    -.24  37.495  14.895
+Comment card.   Card index = 481.                 |C   2.3750  0.0571 4           3.196     .24  36.105  13.505
+Comment card.   Card index = 482.                 |C   2.3750  0.0571 4           3.196    -.24  36.105  13.505
+Comment card.   Card index = 483.                 |C   3.3750  0.0571 4           3.196    7.55    36.8    14.2
+Comment card.   Card index = 484.                 |C   3.3750  0.0571 4           3.196    5.45    36.8    14.2
+Comment card.   Card index = 485.                 |C   3.3750  0.0571 4           3.196   7.025    38.1    15.5
+Comment card.   Card index = 486.                 |C   3.3750  0.0571 4           3.196   5.975    38.1    15.5
+Comment card.   Card index = 487.                 |C   3.3750  0.0571 4           3.196   7.025    35.5    12.9
+Comment card.   Card index = 488.                 |C   3.3750  0.0571 4           3.196   5.975    35.5    12.9
+Comment card.   Card index = 489.                 |C   0   .5    .698 4            1.33    -15.    45.8   27.72
+Comment card.   Card index = 490.                 |C   0   .5  4.1889 4            .914     15.    45.8   27.72
+Comment card.   Card index = 491.                 |C BLANK CARD ENDING CONDUCTOR CARDS
+Comment card.   Card index = 492.                 |C     1.E3       60.                           23.3333                 1
+Comment card.   Card index = 493.                 |C     1.E3       60.                           23.3333                 1
+Comment card.   Card index = 494.                 |C     1.E3      0.01                           23.3333         8 10    1
+Comment card.   Card index = 495.                 |C BLANK CARD ENDING FREQUENCY CARDS
+Comment card.   Card index = 496.                 |C BLANK CARD ENDING LINE CONSTANT
+Comment card.   Card index = 497.                 |C DEFAULT
+J. Marti line, mode  1   parameters begin.        |-1BPABRABT071A                2.  0.00              -2 3
+J. Marti line, mode  2   parameters begin.        |-2BPABRBBT071B                2.  0.00              -2 3
+J. Marti line, mode  3   parameters begin.        |-3BPABRCBT071C                2.  0.00              -2 3
+TR(1,1 )...  0.642 0.716-0.407                    |  0.64209821  0.71561315 -0.40693343
+TI(1,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(2,1 )...  0.353 0.003 0.817                    |  0.35255614  0.00342458  0.81725375
+TI(2,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(3,1 )...  0.681-0.698-0.408                    |  0.68074523 -0.69848843 -0.40804594
+TI(3,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+Comment card.   Card index = 571.                 |C CSH7 Bluejay trecho 2 (46.667 km, BCA)
+Comment card.   Card index = 572.                 |C  <++++++>  Cards punched by support routine on  12-Dec-26  19:18:49  <++++++>
+Comment card.   Card index = 573.                 |C     ***** UNTRANSPOSED JMARTI line segment ******
+Comment card.   Card index = 574.                 |C JMARTI SETUP
+Comment card.   Card index = 575.                 |C $ERASE
+Comment card.   Card index = 576.                 |C BRANCH  BT071BBT072BBT071CBT072CBT071ABT072A
+Comment card.   Card index = 577.                 |C LINE CONSTANTS
+Comment card.   Card index = 578.                 |C METRIC
+Comment card.   Card index = 579.                 |C   1.3750  0.0571 4           3.196   -5.45    36.8    14.2
+Comment card.   Card index = 580.                 |C   1.3750  0.0571 4           3.196   -7.55    36.8    14.2
+Comment card.   Card index = 581.                 |C   1.3750  0.0571 4           3.196  -5.975    38.1    15.5
+Comment card.   Card index = 582.                 |C   1.3750  0.0571 4           3.196  -7.025    38.1    15.5
+Comment card.   Card index = 583.                 |C   1.3750  0.0571 4           3.196  -5.975    35.5    12.9
+Comment card.   Card index = 584.                 |C   1.3750  0.0571 4           3.196  -7.025    35.5    12.9
+Comment card.   Card index = 585.                 |C   2.3750  0.0571 4           3.196     .48    36.8    14.2
+Comment card.   Card index = 586.                 |C   2.3750  0.0571 4           3.196    -.48    36.8    14.2
+Comment card.   Card index = 587.                 |C   2.3750  0.0571 4           3.196     .24  37.495  14.895
+Comment card.   Card index = 588.                 |C   2.3750  0.0571 4           3.196    -.24  37.495  14.895
+Comment card.   Card index = 589.                 |C   2.3750  0.0571 4           3.196     .24  36.105  13.505
+Comment card.   Card index = 590.                 |C   2.3750  0.0571 4           3.196    -.24  36.105  13.505
+Comment card.   Card index = 591.                 |C   3.3750  0.0571 4           3.196    7.55    36.8    14.2
+Comment card.   Card index = 592.                 |C   3.3750  0.0571 4           3.196    5.45    36.8    14.2
+Comment card.   Card index = 593.                 |C   3.3750  0.0571 4           3.196   7.025    38.1    15.5
+Comment card.   Card index = 594.                 |C   3.3750  0.0571 4           3.196   5.975    38.1    15.5
+Comment card.   Card index = 595.                 |C   3.3750  0.0571 4           3.196   7.025    35.5    12.9
+Comment card.   Card index = 596.                 |C   3.3750  0.0571 4           3.196   5.975    35.5    12.9
+Comment card.   Card index = 597.                 |C   0   .5    .698 4            1.33    -15.    45.8   27.72
+Comment card.   Card index = 598.                 |C   0   .5  4.1889 4            .914     15.    45.8   27.72
+Comment card.   Card index = 599.                 |C BLANK CARD ENDING CONDUCTOR CARDS
+Comment card.   Card index = 600.                 |C     1.E3       60.                           46.6667                 1
+Comment card.   Card index = 601.                 |C     1.E3       60.                           46.6667                 1
+Comment card.   Card index = 602.                 |C     1.E3      0.01                           46.6667         8 10    1
+Comment card.   Card index = 603.                 |C BLANK CARD ENDING FREQUENCY CARDS
+Comment card.   Card index = 604.                 |C BLANK CARD ENDING LINE CONSTANT
+Comment card.   Card index = 605.                 |C DEFAULT
+J. Marti line, mode  1   parameters begin.        |-1BT071BBT072B                2.  0.00              -2 3
+J. Marti line, mode  2   parameters begin.        |-2BT071CBT072C                2.  0.00              -2 3
+J. Marti line, mode  3   parameters begin.        |-3BT071ABT072A                2.  0.00              -2 3
+TR(1,1 )...  0.642 0.716-0.407                    |  0.64209821  0.71561315 -0.40693343
+TI(1,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(2,1 )...  0.353 0.003 0.817                    |  0.35255614  0.00342458  0.81725375
+TI(2,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(3,1 )...  0.681-0.698-0.408                    |  0.68074523 -0.69848843 -0.40804594
+TI(3,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+Comment card.   Card index = 687.                 |C CSH7 Bluejay trecho 3 (46.667 km, CAB)
+Comment card.   Card index = 688.                 |C  <++++++>  Cards punched by support routine on  12-Dec-26  19:18:49  <++++++>
+Comment card.   Card index = 689.                 |C     ***** UNTRANSPOSED JMARTI line segment ******
+Comment card.   Card index = 690.                 |C JMARTI SETUP
+Comment card.   Card index = 691.                 |C $ERASE
+Comment card.   Card index = 692.                 |C BRANCH  BT072CBT073CBT072ABT073ABT072BBT073B
+Comment card.   Card index = 693.                 |C LINE CONSTANTS
+Comment card.   Card index = 694.                 |C METRIC
+Comment card.   Card index = 695.                 |C   1.3750  0.0571 4           3.196   -5.45    36.8    14.2
+Comment card.   Card index = 696.                 |C   1.3750  0.0571 4           3.196   -7.55    36.8    14.2
+Comment card.   Card index = 697.                 |C   1.3750  0.0571 4           3.196  -5.975    38.1    15.5
+Comment card.   Card index = 698.                 |C   1.3750  0.0571 4           3.196  -7.025    38.1    15.5
+Comment card.   Card index = 699.                 |C   1.3750  0.0571 4           3.196  -5.975    35.5    12.9
+Comment card.   Card index = 700.                 |C   1.3750  0.0571 4           3.196  -7.025    35.5    12.9
+Comment card.   Card index = 701.                 |C   2.3750  0.0571 4           3.196     .48    36.8    14.2
+Comment card.   Card index = 702.                 |C   2.3750  0.0571 4           3.196    -.48    36.8    14.2
+Comment card.   Card index = 703.                 |C   2.3750  0.0571 4           3.196     .24  37.495  14.895
+Comment card.   Card index = 704.                 |C   2.3750  0.0571 4           3.196    -.24  37.495  14.895
+Comment card.   Card index = 705.                 |C   2.3750  0.0571 4           3.196     .24  36.105  13.505
+Comment card.   Card index = 706.                 |C   2.3750  0.0571 4           3.196    -.24  36.105  13.505
+Comment card.   Card index = 707.                 |C   3.3750  0.0571 4           3.196    7.55    36.8    14.2
+Comment card.   Card index = 708.                 |C   3.3750  0.0571 4           3.196    5.45    36.8    14.2
+Comment card.   Card index = 709.                 |C   3.3750  0.0571 4           3.196   7.025    38.1    15.5
+Comment card.   Card index = 710.                 |C   3.3750  0.0571 4           3.196   5.975    38.1    15.5
+Comment card.   Card index = 711.                 |C   3.3750  0.0571 4           3.196   7.025    35.5    12.9
+Comment card.   Card index = 712.                 |C   3.3750  0.0571 4           3.196   5.975    35.5    12.9
+Comment card.   Card index = 713.                 |C   0   .5    .698 4            1.33    -15.    45.8   27.72
+Comment card.   Card index = 714.                 |C   0   .5  4.1889 4            .914     15.    45.8   27.72
+Comment card.   Card index = 715.                 |C BLANK CARD ENDING CONDUCTOR CARDS
+Comment card.   Card index = 716.                 |C     1.E3       60.                           46.6667                 1
+Comment card.   Card index = 717.                 |C     1.E3       60.                           46.6667                 1
+Comment card.   Card index = 718.                 |C     1.E3      0.01                           46.6667         8 10    1
+Comment card.   Card index = 719.                 |C BLANK CARD ENDING FREQUENCY CARDS
+Comment card.   Card index = 720.                 |C BLANK CARD ENDING LINE CONSTANT
+Comment card.   Card index = 721.                 |C DEFAULT
+J. Marti line, mode  1   parameters begin.        |-1BT072CBT073C                2.  0.00              -2 3
+J. Marti line, mode  2   parameters begin.        |-2BT072ABT073A                2.  0.00              -2 3
+J. Marti line, mode  3   parameters begin.        |-3BT072BBT073B                2.  0.00              -2 3
+TR(1,1 )...  0.642 0.716-0.407                    |  0.64209821  0.71561315 -0.40693343
+TI(1,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(2,1 )...  0.353 0.003 0.817                    |  0.35255614  0.00342458  0.81725375
+TI(2,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(3,1 )...  0.681-0.698-0.408                    |  0.68074523 -0.69848843 -0.40804594
+TI(3,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+Comment card.   Card index = 803.                 |C CSH7 Bluejay trecho 4 (23.333 km, ABC)
+Comment card.   Card index = 804.                 |C  <++++++>  Cards punched by support routine on  12-Dec-26  19:18:50  <++++++>
+Comment card.   Card index = 805.                 |C     ***** UNTRANSPOSED JMARTI line segment ******
+Comment card.   Card index = 806.                 |C JMARTI SETUP
+Comment card.   Card index = 807.                 |C $ERASE
+Comment card.   Card index = 808.                 |C BRANCH  BT073ABILTXABT073BBILTXBBT073CBILTXC
+Comment card.   Card index = 809.                 |C LINE CONSTANTS
+Comment card.   Card index = 810.                 |C METRIC
+Comment card.   Card index = 811.                 |C   1.3750  0.0571 4           3.196   -5.45    36.8    14.2
+Comment card.   Card index = 812.                 |C   1.3750  0.0571 4           3.196   -7.55    36.8    14.2
+Comment card.   Card index = 813.                 |C   1.3750  0.0571 4           3.196  -5.975    38.1    15.5
+Comment card.   Card index = 814.                 |C   1.3750  0.0571 4           3.196  -7.025    38.1    15.5
+Comment card.   Card index = 815.                 |C   1.3750  0.0571 4           3.196  -5.975    35.5    12.9
+Comment card.   Card index = 816.                 |C   1.3750  0.0571 4           3.196  -7.025    35.5    12.9
+Comment card.   Card index = 817.                 |C   2.3750  0.0571 4           3.196     .48    36.8    14.2
+Comment card.   Card index = 818.                 |C   2.3750  0.0571 4           3.196    -.48    36.8    14.2
+Comment card.   Card index = 819.                 |C   2.3750  0.0571 4           3.196     .24  37.495  14.895
+Comment card.   Card index = 820.                 |C   2.3750  0.0571 4           3.196    -.24  37.495  14.895
+Comment card.   Card index = 821.                 |C   2.3750  0.0571 4           3.196     .24  36.105  13.505
+Comment card.   Card index = 822.                 |C   2.3750  0.0571 4           3.196    -.24  36.105  13.505
+Comment card.   Card index = 823.                 |C   3.3750  0.0571 4           3.196    7.55    36.8    14.2
+Comment card.   Card index = 824.                 |C   3.3750  0.0571 4           3.196    5.45    36.8    14.2
+Comment card.   Card index = 825.                 |C   3.3750  0.0571 4           3.196   7.025    38.1    15.5
+Comment card.   Card index = 826.                 |C   3.3750  0.0571 4           3.196   5.975    38.1    15.5
+Comment card.   Card index = 827.                 |C   3.3750  0.0571 4           3.196   7.025    35.5    12.9
+Comment card.   Card index = 828.                 |C   3.3750  0.0571 4           3.196   5.975    35.5    12.9
+Comment card.   Card index = 829.                 |C   0   .5    .698 4            1.33    -15.    45.8   27.72
+Comment card.   Card index = 830.                 |C   0   .5  4.1889 4            .914     15.    45.8   27.72
+Comment card.   Card index = 831.                 |C BLANK CARD ENDING CONDUCTOR CARDS
+Comment card.   Card index = 832.                 |C     1.E3       60.                           23.3333                 1
+Comment card.   Card index = 833.                 |C     1.E3       60.                           23.3333                 1
+Comment card.   Card index = 834.                 |C     1.E3      0.01                           23.3333         8 10    1
+Comment card.   Card index = 835.                 |C BLANK CARD ENDING FREQUENCY CARDS
+Comment card.   Card index = 836.                 |C BLANK CARD ENDING LINE CONSTANT
+Comment card.   Card index = 837.                 |C DEFAULT
+J. Marti line, mode  1   parameters begin.        |-1BT073ABILTXA                2.  0.00              -2 3
+J. Marti line, mode  2   parameters begin.        |-2BT073BBILTXB                2.  0.00              -2 3
+J. Marti line, mode  3   parameters begin.        |-3BT073CBILTXC                2.  0.00              -2 3
+TR(1,1 )...  0.642 0.716-0.407                    |  0.64209821  0.71561315 -0.40693343
+TI(1,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(2,1 )...  0.353 0.003 0.817                    |  0.35255614  0.00342458  0.81725375
+TI(2,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+TR(3,1 )...  0.681-0.698-0.408                    |  0.68074523 -0.69848843 -0.40804594
+TI(3,1 )...  0.000 0.000 0.000                    |  0.00000000  0.00000000  0.00000000
+Blank card ending branches.  IBR, NTOT = 30  43   |BLANK BRANCH
+Switch.   2.82E-02  1.00E+00  0.00E+00  0.00E+00  |  APOCSAAPLTXA  0.028167  1.000000                                             0
+Switch.   2.82E-02  1.00E+00  0.00E+00  0.00E+00  |  APOCSBAPLTXB  0.028167  1.000000                                             0
+Switch.   2.82E-02  1.00E+00  0.00E+00  0.00E+00  |  APOCSCAPLTXC  0.028167  1.000000                                             0
+Switch.   2.82E-02  1.00E+00  0.00E+00  0.00E+00  |  BITAJABILTXA  0.028167  1.000000                                             0
+Switch.   2.82E-02  1.00E+00  0.00E+00  0.00E+00  |  BITAJBBILTXB  0.028167  1.000000                                             0
+Switch.   2.82E-02  1.00E+00  0.00E+00  0.00E+00  |  BITAJCBILTXC  0.028167  1.000000                                             0
+Blank card ending switches.   KSWTCH = 6.         |BLANK SWITCH
+Source.   4.08E+05  6.00E+01  0.00E+00 -1.00E+00  |14AFONTA 0 408248.29       60.                                     -1.        1.
+Source.   4.08E+05  6.00E+01 -1.20E+02 -1.00E+00  |14AFONTB 0 408248.29       60.     -120.                           -1.        1.
+Source.   4.08E+05  6.00E+01  1.20E+02 -1.00E+00  |14AFONTC 0 408248.29       60.      120.                           -1.        1.
+Source.   4.08E+05  6.00E+01  0.00E+00 -1.00E+00  |14BFONTA 0 408248.29       60.                                     -1.        1.
+Source.   4.08E+05  6.00E+01 -1.20E+02 -1.00E+00  |14BFONTB 0 408248.29       60.     -120.                           -1.        1.
+Source.   4.08E+05  6.00E+01  1.20E+02 -1.00E+00  |14BFONTC 0 408248.29       60.      120.                           -1.        1.
+Blank card ends electric sources.  KCONST = 6     |BLANK SOURCE
+
+List of input elements that are connected to each node.   Only the physical connections of multi-phase lines are shown (capacitive
+and inductive coupling are ignored).   Repeated entries indicate parallel connections.   Switches are included,  although sources
+(including rotating machinery) are omitted -- except that U.M. usage produces extra,  internally-defined nodes  "UMXXXX".
+--------------+------------------------------
+From bus name |  Names of all adjacent busses.
+--------------+------------------------------
+       AFONTA |APOCSA*
+       APOCSA |AFONTA*APLTXA*
+       AFONTB |APOCSB*
+       APOCSB |AFONTB*APLTXB*
+       AFONTC |APOCSC*
+       APOCSC |AFONTC*APLTXC*
+       BFONTA |BITAJA*
+       BITAJA |BFONTA*BILTXA*
+       BFONTB |BITAJB*
+       BITAJB |BFONTB*BILTXB*
+       BFONTC |BITAJC*
+       BITAJC |BFONTC*BILTXC*
+       APLTXA |APOCSA*AT071A*
+       AT071A |APLTXA*AT072A*
+       APLTXB |APOCSB*AT071B*
+       AT071B |APLTXB*AT072B*
+       APLTXC |APOCSC*AT071C*
+       AT071C |APLTXC*AT072C*
+       AT072B |AT071B*AT073B*
+       AT072C |AT071C*AT073C*
+       AT072A |AT071A*AT073A*
+       AT073C |AT072C*AIABRC*
+       AT073A |AT072A*AIABRA*
+       AT073B |AT072B*AIABRB*
+       AIABRA |AT073A*
+       AIABRB |AT073B*
+       AIABRC |AT073C*
+       BPABRA |BT071A*
+       BT071A |BPABRA*BT072A*
+       BPABRB |BT071B*
+       BT071B |BPABRB*BT072B*
+       BPABRC |BT071C*
+       BT071C |BPABRC*BT072C*
+       BT072B |BT071B*BT073B*
+       BT072C |BT071C*BT073C*
+       BT072A |BT071A*BT073A*
+       BT073C |BT072C*BILTXC*
+       BT073A |BT072A*BILTXA*
+       BT073B |BT072B*BILTXB*
+       BILTXA |BITAJA*BT073A*
+       BILTXB |BITAJB*BT073B*
+       BILTXC |BITAJC*BT073C*
+       ------ |--------------
+
+Sinusoidal steady-state phasor solution, branch by branch.   All flows are away from a bus,  and the real part,  magnitude,  or  "P"
+is printed above the imaginary part,  the angle,  or  "Q".   The first solution frequency  =  6.00000000E+01  Hertz.
+  Bus K                        Phasor  node  voltage              Phasor  branch  current               Power flow       Power loss
+             Bus M         Rectangular            Polar          Rectangular            Polar            P  and  Q        P  and  Q
+
+ AFONTA                     408248.29        408248.29      -.129057156E-13  .2491371692E-12      -.2634368171E-8  .3334167948E-24
+                                  0.0              0.0      -.248802676E-12      -92.9693447       .5078663352E-7        0.0000000
+
+            APOCSA          408248.29        408248.29      .1290571564E-13  .2491371692E-12      .26343681713E-8
+                      .5697442518E-11        0.0000000       .248802676E-12       87.0306553      -.5078663352E-7
+
+ AFONTB                   -204124.145        408248.29      .1955304923E-13  .1991709321E-13      -.1325529865E-8   .284545284E-24
+                      -353553.3901916     -120.0000000      -.379062898E-14      -10.9714825       -.384340287E-8        0.0000000
+
+            APOCSB        -204124.145        408248.29      -.195530492E-13  .1991709321E-13      .13255298649E-8
+                      -353553.3901916     -120.0000000      .3790628976E-14      169.0285175      .38434028705E-8
+
+ AFONTC                   -204124.145        408248.29      .1955304923E-13  .1991709321E-13       -.266571959E-8   .284545284E-24
+                      353553.39019156      120.0000000      -.379062898E-14      -10.9714825      .30696439717E-8        0.0000000
+
+            APOCSC        -204124.145        408248.29      -.195530492E-13  .1991709321E-13      .26657195904E-8
+                      353553.39019156      120.0000000      .3790628976E-14      169.0285175      -.3069643972E-8
+
+ BFONTA                     408248.29        408248.29      .1373429037E-14   .861609866E-13      .28035002797E-9  .6790514672E-26
+                                  0.0              0.0      -.861500395E-13      -89.0866514      .17585303154E-7              0.0
+
+            BITAJA          408248.29        408248.29      -.137342904E-14   .861609866E-13       -.280350028E-9
+                      .1576516695E-12        0.0000000      .8615003949E-13       90.9133486      -.1758530315E-7
+
+ BFONTB                   -204124.145        408248.29      -.907002525E-14  .8821632629E-13      -.1458624027E-7  .1316703514E-24
+                      -353553.3901916     -120.0000000      .8774881689E-13       95.9013355      .10559195199E-7        0.0000000
+
+            BITAJB        -204124.145        408248.29      .9070025246E-14  .8821632629E-13      .14586240274E-7
+                      -353553.3901916     -120.0000000      -.877488169E-13      -84.0986645       -.105591952E-7
+
+ BFONTC                   -204124.145        408248.29      -.907002525E-14  .8821632629E-13      .16437651423E-7   .132478145E-24
+                      353553.39019156      120.0000000      .8774881689E-13       95.9013355      .73524570238E-8        0.0000000
+
+            BITAJC        -204124.145        408248.29      .9070025246E-14  .8821632629E-13      -.1643765142E-7
+                      353553.39019156      120.0000000      -.877488169E-13      -84.0986645      -.7352457024E-8
+
+     Total network loss  P-loss  by summing injections =  -3.232789854919E-24
+
+Output for steady-state phasor switch currents.
+      Node-K    Node-M            I-real            I-imag            I-magn          Degrees        Power            Reactive
+      APOCSA    APLTXA            Open              Open              Open             Open          Open              Open
+      APOCSB    APLTXB            Open              Open              Open             Open          Open              Open
+      APOCSC    APLTXC            Open              Open              Open             Open          Open              Open
+      BITAJA    BILTXA            Open              Open              Open             Open          Open              Open
+      BITAJB    BILTXB            Open              Open              Open             Open          Open              Open
+      BITAJC    BILTXC            Open              Open              Open             Open          Open              Open
+
+Solution at nodes with known voltage.   Nodes that are shorted together by switches are shown as a group of names, with the printed
+result applying to the composite group.   The entry "MVA" is  SQRT( P**2 + Q**2 )  in units of power,  while  "P.F."  is the
+associated power factor.
+              Node                Source  node  voltage             Injected  source  current              Injected  source  power
+              name         Rectangular            Polar          Rectangular            Polar            P  and  Q    MVA and P.F.
+
+              AFONTA        408248.29        408248.29      -.191513472E-13  .4467480934E-12      -.3909252368E-8  .91192072601E-7
+                                  0.0              0.0      -.446337411E-12      -92.4569276      .91108242499E-7       -0.0428683
+
+              AFONTB      -204124.145        408248.29      -.310806936E-12  .3663162205E-12      -.2550574401E-8  .74773985319E-7
+                      -353553.3901916     -120.0000000      .1938726957E-12      148.0452359      .74730472035E-7       -0.0341105
+
+              AFONTC      -204124.145        408248.29      -.406341627E-13  .3180209969E-12      -.5161070152E-7  .64915764091E-7
+                      353553.39019156      120.0000000      -.315414361E-12      -97.3408607       -.393750164E-7       -0.7950411
+
+              BFONTA        408248.29        408248.29      .2670086374E-13  .1375637787E-12      .54502909821E-8  .28080088705E-7
+                                  0.0              0.0      -.134947609E-12      -78.8079599      .27546065234E-7        0.1940981
+
+              BFONTB      -204124.145        408248.29      .2670086374E-13  .9620558169E-13      -.1906392012E-7  .19637882107E-7
+                      -353553.3901916     -120.0000000       .924260668E-13       73.8865818      .47131054821E-8       -0.9707727
+
+              BFONTC      -204124.145        408248.29      .1246780457E-12  .1702703288E-12      .77746199045E-8   .3475628529E-7
+                      353553.39019156      120.0000000      .1159627949E-12       42.9258345      .33875576046E-7        0.2236896
+
+Card of names for time-step loop output.          |  APOCSAAPOCSBAPOCSCAIABRAAIABRBAIABRCBITAJABITAJBBITAJCBPABRABPABRBBPABRC
+Blank card ending requests for output variables.  |BLANK OUTPUT
+
+Column headings for the  12   EMTP output variables follow.  These are divided among the 5 possible classes as follows ....
+  First  12     output variables are electric-network voltage differences (upper voltage minus lower voltage);
+   Step      Time      APOCSA     APOCSB     APOCSC     AIABRA     AIABRB     AIABRC     BITAJA     BITAJB     BITAJC     BPABRA
+ 
+
+                       BPABRB     BPABRC
+ 
+      0       0.0   408248.29 -204124.14 -204124.14        0.0        0.0        0.0  408248.29 -204124.14 -204124.14        0.0
+                          0.0        0.0
+   1000      .002  297600.196 93223.8522 -390824.05        0.0        0.0        0.0 297600.196 93223.8522 -390824.05        0.0
+                          0.0        0.0
+   2000      .004  25634.1222 340038.672 -365672.79        0.0        0.0        0.0 25634.1222 340038.672 -365672.79        0.0
+                          0.0        0.0
+   3000      .006  -260227.25 402531.196 -142303.94        0.0        0.0        0.0 -260227.25 402531.196 -142303.94        0.0
+                          0.0        0.0
+   4000      .008  -405029.13 246826.555 158202.576        0.0        0.0        0.0 -405029.13 246826.555 158202.576        0.0
+                          0.0        0.0
+   5000       .01   -330279.8 -42673.566 372953.371        0.0        0.0        0.0  -330279.8 -42673.566 372953.371        0.0
+                          0.0        0.0
+   6000      .012  -76498.101 -309041.94 385540.038        0.0        0.0        0.0 -76498.101 -309041.94 385540.038        0.0
+                          0.0        0.0
+   7000      .014  218750.373 -407890.19 189139.814        0.0        0.0        0.0 218750.373 -407890.19 189139.814        0.0
+                          0.0        0.0
+   8000      .016  395422.419 -285636.36 -109786.06        0.0        0.0        0.0 395422.419 -285636.36 -109786.06        0.0
+                          0.0        0.0
+   9000      .018  357750.704 -8549.7071   -349201.        0.0        0.0        0.0 357750.704 -8549.7071   -349201.        0.0
+                          0.0        0.0
+  10000       .02   126155.66 273171.426 -399327.09        0.0        0.0        0.0  126155.66 273171.426 -399327.09        0.0
+                          0.0        0.0
+  11000      .022  -173823.67 406816.506 -232992.84        0.0        0.0        0.0 -173823.67 406816.506 -232992.84        0.0
+                          0.0        0.0
+  12000      .024  -379579.66 319941.514 59638.1466        0.0        0.0        0.0 -379579.66 319941.514 59638.1466        0.0
+                          0.0        0.0
+  13000      .026  -379579.66 59638.1466 319941.514        0.0        0.0        0.0 -379579.66 59638.1466 319941.514        0.0
+                          0.0        0.0
+  14000      .028  -173823.67 -232992.84 406816.506        0.0        0.0        0.0 -173823.67 -232992.84 406816.506        0.0
+                          0.0        0.0
+ ***                                                             Close switch  "APOCSA"  to  "APLTXA"  after  2.81680000E-02  sec.
+ ***                                                             Close switch  "APOCSB"  to  "APLTXB"  after  2.81680000E-02  sec.
+ ***                                                             Close switch  "APOCSC"  to  "APLTXC"  after  2.81680000E-02  sec.
+ ***                                                             Close switch  "BITAJA"  to  "BILTXA"  after  2.81680000E-02  sec.
+ ***                                                             Close switch  "BITAJB"  to  "BILTXB"  after  2.81680000E-02  sec.
+ ***                                                             Close switch  "BITAJC"  to  "BILTXC"  after  2.81680000E-02  sec.
+  15000       .03  -31334.122  -365599.1 404473.892 -73620.125 -385448.18 437126.385 -24001.452 -281426.93  324740.69 -54539.755
+                   -292791.27 343949.795
+  16000      .032   342616.75 -701805.22 373541.854 353745.472 -759248.44 412913.763 261905.709 -718820.75 473817.644 256706.937
+                   -769680.29 508787.382
+  17000      .034  686009.879 -16161.117 -649879.22 735556.058 -26649.005  -705839.7 686931.947  -318516.7 -384176.59 728879.809
+                   -345666.55 -404722.77
+  18000      .036  187007.219 442917.396 -648392.59 174829.957 459863.974 -667529.72 435822.094 529577.255 -978328.97 457951.574
+                   552320.986  -.10194E7
+  19000      .038  -261326.82 199315.833 42952.0082 -291271.53 189314.984 98438.6665 -286158.24 634679.917 -321600.66 -314464.74
+                   651435.699 -309513.36
+  20000       .04  -200080.91 382077.031 -153736.77 -183246.42 389492.889 -169581.42 -535687.31 176368.064 379480.087 -557839.16
+                   159971.603 416862.445
+  21000      .042  -422091.85 462697.088 -39423.974 -414202.79 504514.393 -88421.966 -313549.59 84777.0132  197458.42 -295117.03
+                   87556.9369 181702.327
+  22000      .044  -524988.49 -292940.78 780306.102 -554979.63 -293934.72 826029.597 -239374.57  117416.23 91966.5796 -231755.03
+                    148754.39 60833.3852
+  23000      .046   109579.43 -624028.05 524216.422  108338.26 -645264.48 557140.065 -173242.31 -379282.68 576817.466 -201059.56
+                   -376792.46 604234.158
+  24000      .048  511707.767 -219689.43 -263734.41 534809.123 -203432.88 -309721.94 303982.959 -791828.86 514994.876 295116.377
+                   -821800.47  553011.82
+  25000       .05   301732.47 -204652.89 -118591.62 299417.141 -209802.36 -118800.62 716881.931 -313743.49 -429778.29 748638.229
+                   -317410.98 -453617.43
+  26000      .052  297446.765 -146412.86 -164577.97 298955.706 -176776.32 -137494.67 421986.822 402977.287 -854139.66 441721.396
+                   431256.038 -897713.51
+  27000      .054  237245.443 526324.207 -734141.97 248451.049 538548.336 -766104.61 -162122.42 447298.961  -258884.4 -182005.37
+                   450746.386 -246428.28
+  28000      .056  -373068.35 642083.643 -268379.96 -386994.23 663202.074 -281470.15 -342121.39 227677.193 146153.516 -357488.99
+                   206735.307 177324.768
+  29000      .058  -630112.41  66200.003  540296.81  -642244.9 48973.0054 576345.272 -314065.52 327879.386 -33238.062  -302376.8
+                   332982.243 -50672.671
+  30000       .06  -230285.18 -63833.567 308407.424 -219235.44 -66151.108 301671.208 -422222.67 227474.155 168536.123 -421292.51
+                   247029.218 145372.759
+  31000      .062  -43462.596   -132838. 188496.659  -49079.37 -111249.19 173115.031 -292925.52 -424830.44 735439.885 -312643.26
+                   -439072.43 763079.953
+  32000      .064  72516.5063 -610166.99 516285.921 58865.5822 -625372.34 554383.203  290328.67 -779002.83 510650.551 288009.952
+                   -810525.65 542497.207
+  33000      .066  530050.637 -478676.02 -51470.527 552687.399 -498890.35 -53406.967 679954.754 -300245.82 -397516.49 703547.717
+                   -296318.73 -418391.52
+  34000      .068  553971.817 198406.557 -736721.43 572307.708 218150.075 -783798.38 418279.545  233541.42 -671292.65 430645.061
+                   258380.597 -702374.57
+  35000       .07  5099.99899 318436.843 -336123.47 -15104.251 324973.991 -321556.51 -7845.0859 251601.079 -227646.52 -18240.741
+                   249787.924 -215986.84
+  36000      .072   -235927.8 273706.103 -43899.398 -241654.71 259893.066 -21055.236 -162987.99 276309.808 -98570.199 -167629.49
+                   266260.071 -83279.847
+  37000      .074   -281516.3  508836.64 -209622.68 -267663.91 524504.814 -246085.87  -315122.1 516611.223 -216717.94 -311032.36
+                   535194.363 -235890.91
+  38000      .076   -516922.6 188959.619 323905.273 -531520.12 202177.074 324510.617 -544261.24 300494.479 233878.129 -553646.05
+                   319108.963 222940.838
+  39000      .078  -322798.74  -468815.8 779459.344 -339925.73  -490859.7 828297.182 -373468.67 -417981.16 806836.228 -388671.23
+                   -437412.67 834327.095
+  40000       .08  285978.617 -452981.95 181682.393 302838.224 -460471.08  171813.53 227133.738 -704353.06 482768.987 231392.057
+                   -731098.35  502010.39
+  41000      .082  444142.568 -230748.66 -210615.23 455884.322 -220132.72  -239326.5 583299.871 -298437.73 -301770.08 600058.207
+                   -291981.09 -321202.26
+  42000      .084  311498.537 -263253.21 -67026.882 304859.234 -277284.37 -43025.957 417316.156 39245.7579  -459177.3 421886.398
+                   52380.0349 -474147.38
+  43000      .086  329907.456 126289.859 -449324.57  338522.13 119909.941 -450957.76 160311.341 75769.5936 -217873.89 157800.377
+                   65095.0455 -205732.02
+  44000      .088  20447.8945 636593.722 -643970.44 26250.1449 661591.311 -681751.71 323.197869  322302.68 -321590.95 5910.84142
+                   317970.173 -321394.45
+  45000       .09  -519924.78  411333.81 92703.4168 -537449.65 417348.277 106042.125 -306825.27 642552.975 -353185.98 -306275.49
+                   666459.187 -374422.72
+  46000      .092  -498344.67  28289.892 467120.484 -504924.21 16305.2741  491789.23  -608668.9 346087.858 264426.484 -625055.05
+                   360045.704 265042.617
+  47000      .094  -165484.72 -34189.269 219055.105 -158933.39 -24218.474 200819.869 -424458.05 -353379.98 795488.341 -437258.12
+                   -373674.18 823138.184
+  48000      .096  -38835.085  -354803.4 386908.152  -46807.81  -353248.2 393837.294 127573.002 -579515.78 447459.653  135501.92
+                    -596797.6 455350.053
+  49000      .098  250476.474 -631904.06 367194.151 250576.936 -656628.88 396126.146 448164.748 -309855.14 -157587.29 459357.001
+                   -300718.92 -175083.14
+  50000       0.1  601997.747 -204350.19 -383302.89  623569.66 -207290.52 -406309.72 410602.669 -163777.22 -242389.38 410068.046
+                   -160041.69 -244330.81
+  51000      .102  369589.207 247983.694 -613438.15 372859.505 262938.688   -637431. 316784.908 -77010.743 -221177.47  319311.93
+                   -91322.242 -209262.34
+  52000      .104  -95201.295  270464.58 -192721.45 -108895.44 265092.219 -170938.07  144706.63  349291.38 -498645.67 156265.956
+                   351823.203 -509704.45
+  53000      .106  -240765.07 416951.821   -170818. -236884.66  418312.79  -175914.6 -274328.09 700815.303  -442842.5 -275157.16
+                   726445.816 -465057.62
+  54000      .108  -390420.85 451392.841 -47520.467 -389791.86 472197.598 -72166.941 -616713.51 371802.043 251773.056 -635581.64
+                   379513.006 259926.043
+  55000       .11  -503195.91 -92707.245 584154.374 -522148.28 -95128.191 611145.864  -456435.1 -240285.08  712579.56 -467565.15
+                   -259576.27 738019.344
+  56000      .112  -104506.65  -485002.6 585569.517 -106056.32 -502122.31 609860.146 2872.51651 -421832.04 410852.874 10510.0625
+                   -430844.65 411268.054
+  57000      .114  371283.279 -356459.28 -753.21095 388240.953 -353517.92 -24930.715 294615.427 -325126.43 14689.4969 301109.448
+                   -316988.05 1340.32463
+  58000      .116  401967.283 -296404.63 -111051.23 403432.648 -298064.54 -112712.52 394007.705 -349002.35 -37484.711 392121.077
+                   -354445.19  -30374.79
+  59000      .118  346710.652 -158459.14 -199031.28 345687.713 -173586.67 -180695.99 441882.513 -202524.42 -225671.93 448197.746
+                   -217953.01 -215625.29
+  60000       .12  257844.237 370442.515 -617466.67 269409.352 378614.336 -642163.02 265153.361 344193.853 -617317.34 278832.708
+                   352703.912 -635106.46
+  61000      .122   -194407.7 584587.043 -387982.57 -197899.55 602633.859 -406619.23 -211919.52 693889.275 -493015.91 -213399.56
+                   718677.209  -513564.7
+  62000      .124  -552469.44 259969.769 280564.288 -568995.17 256087.514 306182.658 -572515.96 386037.355 196499.344 -589923.32
+                   389097.698 207999.397
+  63000      .126  -387437.22 45635.3374 348757.892 -388259.64 44803.6562 353308.238 -473169.77 -93174.234  576651.72 -482498.71
+                   -108066.86 596871.805
+  64000      .128  -139520.74 -139070.48 287535.034 -137455.65 -129743.19 274635.128 -133956.12 -251971.31 375049.564 -129695.53
+                   -253361.29 371322.835
+  65000       .13  45865.9946 -525765.41 468181.921 39527.4172  -537732.4  490064.01  136536.27  -337638.4 191200.544 138280.635
+                   -332316.76 183941.087
+  66000      .132   414550.08 -503281.85   87270.37 423100.463 -519690.35 96896.8221 363067.724 -496472.44 143517.625 361946.754
+                   -509317.68 156225.466
+  67000      .134  563837.943 -18880.321 -533238.63 579665.016 -11872.665 -562202.05 524922.627  -299238.4 -218068.29 534398.855
+                   -313891.18 -211603.03
+  68000      .136  203060.792 235092.624 -445496.25 199495.131 239769.481 -449170.81 360258.949 300688.596 -671487.27 373677.755
+                   312655.367 -692197.92
+  69000      .138  -146818.46 331955.772 -193614.69 -153379.58 327353.774 -180371.15 -121815.31 629452.866 -512955.02  -123632.7
+                   650409.177 -529534.92
+  70000       .14  -294410.41 500661.669 -194193.34 -291126.99 513224.471  -212181.3 -485471.12 393919.991 103805.054 -499094.36
+                    393654.78 115525.301
+  71000      .142  -474988.08 266445.946 210515.241 -483731.64 278424.667 207378.587 -474490.64 71944.4108 407645.491 -481647.57
+                   63266.3002 420707.179
+  72000      .144  -397515.67 -272136.96  658330.34 -410766.43 -283360.02 689252.076 -267551.94 -84709.299 339956.773 -267690.27
+                   -80036.889 334434.159
+  73000      .146  81047.1617 -434244.87 359359.919 88462.2585 -441797.81 360947.296 -15976.779 -339096.59  350296.84   -18809.6
+                   -337522.97  350038.58
+  74000      .148  400259.361 -351817.74 -40848.785 411150.203 -349378.42 -57656.556 312819.998  -594075.3 292210.576 312906.997
+                   -611665.51  307904.81
+  75000       .15   394553.58 -305901.59 -99710.715 393529.759 -316232.96 -87726.899 561106.419 -369249.52 -189351.38 572778.913
+                   -381482.64 -187145.76
+  76000      .152  353392.949 41420.0124 -396761.64 358997.934 35500.7806 -397333.95 430858.974  219352.15 -661362.32 443036.538
+                   232449.583 -682106.24
+  77000      .154   114660.63 499710.694 -604204.82 122146.778 514681.529 -632261.46 -10588.288  519595.04 -509739.01 -12171.919
+                   535061.706 -521344.91
+  78000      .156  -355111.16 471237.075 -121242.72 -365613.12 479308.767 -118668.35 -367520.87 395905.129  -16149.47 -376648.72
+                   393956.305 -6332.2103
+  79000      .158  -522133.94  195733.24 320472.851 -533705.94 192305.938 340235.299 -458942.38 236326.033  223564.74 -464053.65
+                    234524.83 228934.495
+  80000       .16    -310882. 17402.2994  303511.42 -309356.49 23520.1578 296151.098  -383405.2 69273.1791 302748.053 -387573.08
+                   78040.8273 296943.228
+  81000      .162   -96612.96 -307924.29 405350.518 -98394.324 -307631.65 407574.061 -155145.46 -320913.59 475554.756 -161711.03
+                   -323271.19 481828.191
+  82000      .164  180122.139 -575187.42 385700.271 178391.562 -591754.99 407874.678 240766.408 -636046.27 404939.177 241580.575
+                   -655780.66 421630.822
+  83000      .166  512997.026 -328289.25 -179758.87 525712.623 -334131.86 -188568.41 550402.461 -416295.08 -135845.28 562802.071
+                   -425521.85  -137321.7
+  84000      .168  463107.545  72820.666 -531219.42 472420.043 79519.8577 -552588.16 477604.144 106465.053 -593839.44 488366.236
+                   118382.034 -612438.19
+  85000       .17  78221.3055 253827.407 -341517.16 72912.1125 252311.828 -334789.56 112116.671 379147.404 -488272.36 111674.353
+                   388503.937 -495087.35
+  86000      .172  -196099.04 435407.841  -238978.3 -198458.96 438713.302 -239666.87 -230621.62 390110.065 -149123.34 -235351.33
+                   388055.708 -142557.06
+  87000      .174  -377475.54 467680.276 -80989.026 -378733.84 482768.245 -96813.329 -424482.21 382076.672 39946.9168 -428064.22
+                    386840.38 38346.8268
+  88000      .176  -493732.44 57402.9627 431407.602 -505757.28 58727.6704 445324.277 -470222.67 202568.247  258707.83 -477462.86
+                   213567.605 253602.524
+  89000      .178  -243274.43 -347412.42 586260.828 -248780.84 -357932.48 607344.733 -275587.14 -277269.38 555856.744  -284635.7
+                   -282811.95  567073.89
+  90000       .18  212581.661 -404203.25 200310.759 222323.118 -405786.17 191124.362 147963.988 -622658.58 481894.232 148741.617
+                   -642040.01 498003.655
+  91000      .182  412021.737 -379091.92 -33825.999 417798.182 -383066.69  -37341.46  497134.24 -443859.79 -58318.932 508650.179
+                   -450212.95 -62085.583
+  92000      .184   404345.15 -215678.21 -197545.28 405825.153 -226652.23 -187520.36 500519.134 -27451.479 -480506.49 509906.366
+                   -18639.983 -495357.65
+  93000      .186  303921.044 240283.755 -539478.02  312011.43 244363.632 -555118.04 234737.341 222789.987 -451867.71 236257.444
+                   226227.272  -454828.8
+  94000      .188   -55094.17 519131.561 -459636.93 -54470.695 532269.979 -477198.98 -85859.573 373006.853 -279436.24 -86593.375
+                   372014.098 -276880.84
+  95000       .19   -448471.2 376428.711 64515.8788 -460971.76 378350.145 77671.7692 -369285.91 494853.351 -130337.18 -371844.36
+                   505001.423 -137400.91
+  96000      .192    -468332.  164346.45 305231.799  -474748.6 166099.145 312808.491 -520528.44 311183.216 203388.934 -529708.25
+                   322778.017 199580.159
+  97000      .194  -252799.77 -87000.437 347766.884 -252187.95 -81375.356 341622.962 -373793.21  -206328.1 585433.496 -384090.69
+                   -213761.04 599467.633
+  98000      .196  -14892.984 -453290.77 463417.863 -17853.197 -461747.18  477535.24 38665.5981 -559512.59 525246.588 38704.1831
+                   -576486.21 539564.793
+  99000      .198  319723.564 -518741.42 194817.086 323581.422  -531989.4 206128.195 408696.108 -454170.49 38483.9469 418020.156
+                    -458238.2 34075.0604
+  % % % % % %   Final time step,  PLTFIL  dumps plot data to ".PL4" disk file.
+  Done dumping plot points to C-like disk file.
+ 100000       0.2  537122.849 -181238.23 -349339.52 550062.001 -180670.63 -366829.94   499316.5 -168921.66 -335227.17 507363.937
+                   -164469.92 -345279.97
+
+Blank card terminating all plot cards.            |BLANK PLOT
+
+Memory storage figures for the preceding, now-completed data case.  -------------------------------  Present   Program
+A value of  "-9999"  indicates that no figure is available.         12-Dec-26  19:24:04              figure    limit  ( name )
+     Size List 1.   Number of electric network nodes.                                                   43      100K  (LBUS  )
+     Size List 2.   Number of electric network branches.                                                30      120K  (LBRNCH)
+     Size List 3.   Number of data values in R, L, C tables.                                            60      500K  (LDATA )
+     Size List 4.   Number of electric network sources.                                                  6     20000  (LEXCT )
+     Size List 5.   Storage for [Y] & triangularized [Y].  No. times = 2   Factors = 108               246     2000K  (LYMAT )
+     Size List 6.   Number of entries in switch table.                  No. flops = 7                    6     50000  (LSWTCH)
+     Size List 7.   Number of distinct ALPHANUMERIC data names plus program SPY variables.              39      200K  (LSIZE7)
+     Size List 8.   History points of distributed lines.                                              1492     2000K  (LPAST )
+     Size List 9.   Number of nonlinear elements.                                                        0     10000  (LNONL )
+     Size List 10.  Points of nonlinear characteristics.                                                 0     16000  (LCHAR )
+     Size List 11.  Number of Type-59 S.M. outputs.                                                      0      3000  (LSMOUT)
+     Size List 12.  Total number of EMTP output variables.                                              12     12000  (LSIZ12)
+     Size List 13.  Working space for batch/SPY plotting.                                            -9999     1000K  (LSIZ13)
+     Size List 14.  S.M./U.M. connections to TACS.                                                   -9999      2000  (LBSTAC)
+     Size List 15.  Character storage in bytes for MODELS.                                           -9999     2000K  (LCTACS)
+     Size List 16.  Total number of Type-59 S.M. masses.                                                 0      3200  (LIMASS)
+     Size List 17.  Number of Type-59 Synchronous machines.                                              0       360  (LSYN  )
+     Size List 18.  Branch and switch power/energy outputs.                                              0      1016  (MAXPE )
+     Size List 19.  Total floating-point TACS table space.                                              23     2000K  (LTACST)
+     Size List 20.  Non-copied recursive convolution data plus SEEK of MODELS.                        5020     2000K  (LFSEM )
+     Size List 21.  Total modal/phase [T] matrix storage.                                               72     12000  (LFD   )
+     Size List 22.  Total recursive convolution history.                                               360     1000K  (LHIST )
+     Size List 23.  Giant vectors for renumbering, phasors;  also extrema accumulation.                132     2000K  (LSIZ23)
+     Size List 24.  Peak phases of compensation for data.                                                0        36  (LCOMP )
+     Size List 25.  Total table space for all U.M usage.                                             -9999      240K  (LSPCUM)
+     Size List 26.  Square of max number of coupled phases.                                              9     2000K  (LSIZ26)
+     Size List 27.  Maximum number of MODELS top variables.                                          -9999      100K  (LSIZ27)
+     Size List 28.  MODELS.  Total work space is divided into INTEGER and REAL.  1st, REAL:          -9999     2000K  (LRTACS)
+                             Second  and last,  statistics for INTEGER work space.                       0         0  (LITACS)
+     Size List 29.  RAM disk used by "TAPSAV" table saving (limit is "LABCOM" size LTLABL).          -9999  91170960  (LSIZ29)
+     Size List 30.  Number of "ULM line" or "Noda line" or "User line" circuits.                         0       120  (LSIZ30)
+     Size List 31.  Limit on # of data cards stored in RAM.                                          -9999    300002  (LSIZ31)
+     Size List 32.  4 integer vectors of pocket calculator.                                          -9999      1200  (LSIZ32)
+     Size List 33.  Extension to List-15 supports MS Excel.                                          -9999  91170960  (LSIZ33)
+Timing figures characterizing central processor (CP) solution speed.  ----------------------------   CP sec  Wait sec  Real sec
+     Data input time (through blank card ending branches) ....                                       0.016     0.000     0.016
+     Node renumbering and phasor solution  ....                                                      0.016     0.000     0.016
+     After phasor solution, but before time-step loop  ....                                          0.000     0.000     0.000
+     Integration of equations (time-step loop)  ....                                                 0.750     0.000     0.750
+     Plotting or STATISTICS termination overlays ....                                                0.000     0.000     0.000
+                                                                                                    ---------------------------
+                                                                                          Totals      0.781     0.000     0.781
+

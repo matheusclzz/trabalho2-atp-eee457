@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CST4_Bluejay,sem_linha_PRINCIPAL,e,A,Pocos,aberto,2.0081,B,29.1667,25,1.9294
+CST4_Bluejay,sem_linha_PRINCIPAL,e,A,Pocos,fonte,1.8726,B,23.6667,14,1.7971
+CST4_Bluejay,sem_linha_PRINCIPAL,e,B,Itajuba,aberto,2.2291,A,25.1667,17,2.1859
+CST4_Bluejay,sem_linha_PRINCIPAL,e,B,Itajuba,fonte,2.1255,B,23.1667,13,2.0796
+CST4_Bluejay,sem_linha_PRINCIPAL,f,A,Pocos,aberto,2.896,C,28.1667,23,2.708
+CST4_Bluejay,sem_linha_PRINCIPAL,f,A,Pocos,fonte,2.6033,C,20.6667,8,2.419
+CST4_Bluejay,sem_linha_PRINCIPAL,f,B,Itajuba,aberto,3.2469,C,27.6667,22,2.9587
+CST4_Bluejay,sem_linha_PRINCIPAL,f,B,Itajuba,fonte,2.9815,C,20.1667,7,2.7213

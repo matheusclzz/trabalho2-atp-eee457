@@ -1,0 +1,10 @@
+Material extra (não estava nas pastas 01-10). Copiado da pasta Downloads em 12/12/2026.
+
+compensacao_500kV_2.pdf      - Aula do professor (27/10/2026): compensação série e em derivação de LT 500 kV, 600 km,
+                               4xRail (500CSH1), SE de manobra a 320 km; Zc, gamma, Pc = V^2/Re{Zc}, quadripolos, ressonâncias.
+compensacao_500kV_kp100.pdf  - Continuação (27/10/2026): kp = 100%, efeito Ferranti (|VR/VS| = 1/|A|), ressonâncias no receptor.
+01_exercicio_lina_longa.ipynb - Exercício 1 (linha longa): calcula 1/A (Ferranti) e Pn da configuração original 500CSH1 e de
+                               alternativas de potência natural elevada (500CSH2, 500CSH6). Mostra o raciocínio "Pn original ->
+                               escolher circuito LPNE" usado no Trabalho 2.
+Relação com os trabalhos: material de apoio teórico (Ferranti, Pc, quadripolos). Não é enunciado nem simulação do T2.
+Arquivo de simulação de compensação correspondente já está em 04_Exercicio_Compensacao_LT500_600km (cmpns01/02).

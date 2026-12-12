@@ -1,0 +1,15 @@
+Análise de desempenho transitório e em regime permanente de um circuito de 500kV
+
+
+Considere o circuito de 500kV escolhido em sala de aula. Calcule a potência natural do circuito. Use esse valor para escolher um dos circuitos de potência natural elevada. Implemente esse circuito no ATPDraw. No github da disciplina, há um arquivo csv com os valores das impedâncias de sequência positiva e zero de cada barramento. O circuito a ser simulado deve constar apenas de tensão atrás de impedância nos terminais da linha e do circuito a ser energizado. 
+O circuito deve ser avaliado nos seguintes critérios:
+(a) Ampacidade em regime permanente
+(b) perfil de tensão
+(c) perdas 
+(d) potência máxima
+(e) sobretensão transitória de energização
+(f) sobretensão transitória de energização supondo uma das fases em curto
+
+para a avaliação dos critérios (e) e (f) devem ser consideradas as energizações pelos dois terminais do circuito.
+
+Para obter o resultado final, deve-se buscar o cenário que produz a maior área, conforme exemplo em anexo.

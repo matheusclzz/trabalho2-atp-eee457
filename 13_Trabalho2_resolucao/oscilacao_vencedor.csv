@@ -1,0 +1,11 @@
+cenario,item,caso,lado,no,fase,tclose_ms,pico_pu,regime_60Hz_pu,fim_transitorio_60Hz_pu,f_dominante_FFT_Hz,f_ajuste_Hz,tau_ajuste_ms,residuo_rms_pu
+CSH6_Bluejay,e,B,Itajuba,aberto,A,22.6667,1.967,1.2358,1.2415,138.8475,138.8308,96.9093,0.3188
+CSH6_Bluejay,e,B,Itajuba,aberto,B,22.6667,2.4122,1.2398,1.2454,138.0846,138.2802,118.6557,0.4991
+CSH6_Bluejay,e,B,Itajuba,aberto,C,22.6667,1.7941,1.2403,1.2364,137.3217,137.4828,103.126,0.2521
+CSH6_Bluejay,e,B,Itajuba,fonte,A,22.6667,1.8796,1.2164,1.2217,138.8475,138.8279,97.066,0.2934
+CSH6_Bluejay,e,B,Itajuba,fonte,B,22.6667,2.2665,1.2192,1.2243,138.0846,138.284,118.5782,0.457
+CSH6_Bluejay,e,B,Itajuba,fonte,C,22.6667,1.7382,1.22,1.2165,137.3217,137.4772,102.8005,0.2291
+CSH6_Bluejay,f,B,Itajuba,aberto,B,19.6667,2.411,1.6327,1.6306,137.3472,137.7276,216.3282,0.3532
+CSH6_Bluejay,f,B,Itajuba,aberto,C,19.6667,3.3444,1.7361,1.7373,138.4918,137.7246,58.6034,0.479
+CSH6_Bluejay,f,B,Itajuba,fonte,B,19.6667,2.2134,1.5252,1.5237,137.3472,137.7318,218.5581,0.3217
+CSH6_Bluejay,f,B,Itajuba,fonte,C,19.6667,3.0735,1.6037,1.6049,138.4918,137.7132,58.3497,0.4378

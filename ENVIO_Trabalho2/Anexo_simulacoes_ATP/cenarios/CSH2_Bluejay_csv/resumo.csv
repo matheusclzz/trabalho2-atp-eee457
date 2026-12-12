@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CSH2_Bluejay,com_linha_CSV,e,A,Pocos,aberto,2.0777,C,18.6667,4,2.0134
+CSH2_Bluejay,com_linha_CSV,e,A,Pocos,fonte,1.9095,C,27.1667,21,1.852
+CSH2_Bluejay,com_linha_CSV,e,B,Itajuba,aberto,2.0283,B,29.1667,25,1.9396
+CSH2_Bluejay,com_linha_CSV,e,B,Itajuba,fonte,1.8458,C,17.6667,2,1.7744
+CSH2_Bluejay,com_linha_CSV,f,A,Pocos,aberto,2.8482,C,31.1667,29,2.6806
+CSH2_Bluejay,com_linha_CSV,f,A,Pocos,fonte,2.5067,C,22.6667,12,2.331
+CSH2_Bluejay,com_linha_CSV,f,B,Itajuba,aberto,2.8667,C,21.1667,9,2.7051
+CSH2_Bluejay,com_linha_CSV,f,B,Itajuba,fonte,2.5269,C,22.1667,11,2.3812

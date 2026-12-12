@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+atual,sem_linha_PRINCIPAL,e,A,Pocos,aberto,2.0969,B,29.6667,26,2.015
+atual,sem_linha_PRINCIPAL,e,A,Pocos,fonte,1.8985,B,30.1667,27,1.8286
+atual,sem_linha_PRINCIPAL,e,B,Itajuba,aberto,2.0314,C,20.6667,8,1.9524
+atual,sem_linha_PRINCIPAL,e,B,Itajuba,fonte,1.9232,B,23.6667,14,1.8263
+atual,sem_linha_PRINCIPAL,f,A,Pocos,aberto,2.8008,C,29.1667,25,2.6584
+atual,sem_linha_PRINCIPAL,f,A,Pocos,fonte,2.4823,C,30.1667,27,2.3296
+atual,sem_linha_PRINCIPAL,f,B,Itajuba,aberto,3.0674,C,28.6667,24,2.8029
+atual,sem_linha_PRINCIPAL,f,B,Itajuba,fonte,2.7755,C,29.1667,25,2.5416

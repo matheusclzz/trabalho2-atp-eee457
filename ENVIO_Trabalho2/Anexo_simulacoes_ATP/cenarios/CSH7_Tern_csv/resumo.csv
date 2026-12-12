@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CSH7_Tern,com_linha_CSV,e,A,Pocos,aberto,2.1657,A,25.6667,18,2.0849
+CSH7_Tern,com_linha_CSV,e,A,Pocos,fonte,2.0016,A,17.1667,1,1.9357
+CSH7_Tern,com_linha_CSV,e,B,Itajuba,aberto,2.233,C,28.1667,23,2.1515
+CSH7_Tern,com_linha_CSV,e,B,Itajuba,fonte,2.0978,C,28.1667,23,2.0235
+CSH7_Tern,com_linha_CSV,f,A,Pocos,aberto,2.9741,C,28.1667,23,2.6701
+CSH7_Tern,com_linha_CSV,f,A,Pocos,fonte,2.558,C,28.6667,24,2.3436
+CSH7_Tern,com_linha_CSV,f,B,Itajuba,aberto,3.0386,C,28.1667,23,2.7543
+CSH7_Tern,com_linha_CSV,f,B,Itajuba,fonte,2.6949,C,19.6667,6,2.4642

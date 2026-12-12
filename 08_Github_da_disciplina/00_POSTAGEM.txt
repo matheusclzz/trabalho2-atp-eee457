@@ -1,0 +1,3 @@
+Adicionei o sistema teste com algumas das informações sobre o mesmo no GitHub 
+https://github.com/acslima/EEE457/
+Lá tem o arquivo original do ATPDraw com as informações das tensões de barra em regime permanente, um pdf descrevendo a rede e uma pasta com os valores de impedância terminal a serem usados no trabalho que vamos finalizar amanhã. Lembrando, vcs tem a opção de escolher um circuito ou vamos sortear, o único circuito fora é o de Ibiuna-Bateias por ser analisado no trabalho anterior

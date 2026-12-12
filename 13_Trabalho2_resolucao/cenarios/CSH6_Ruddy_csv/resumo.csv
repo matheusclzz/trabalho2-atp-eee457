@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CSH6_Ruddy,com_linha_CSV,e,A,Pocos,aberto,2.0131,A,26.1667,19,1.9311
+CSH6_Ruddy,com_linha_CSV,e,A,Pocos,fonte,1.8717,C,26.1667,19,1.7904
+CSH6_Ruddy,com_linha_CSV,e,B,Itajuba,aberto,2.1127,B,31.6667,30,2.0158
+CSH6_Ruddy,com_linha_CSV,e,B,Itajuba,fonte,1.9611,B,23.6667,14,1.878
+CSH6_Ruddy,com_linha_CSV,f,A,Pocos,aberto,2.786,C,19.6667,6,2.6438
+CSH6_Ruddy,com_linha_CSV,f,A,Pocos,fonte,2.4702,C,28.6667,24,2.3099
+CSH6_Ruddy,com_linha_CSV,f,B,Itajuba,aberto,2.9492,C,28.1667,23,2.6443
+CSH6_Ruddy,com_linha_CSV,f,B,Itajuba,fonte,2.5331,C,20.6667,8,2.3394

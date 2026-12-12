@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CSH6_Gannet,com_linha_CSV,e,A,Pocos,aberto,2.0138,B,29.1667,25,1.933
+CSH6_Gannet,com_linha_CSV,e,A,Pocos,fonte,1.8712,C,26.1667,19,1.7908
+CSH6_Gannet,com_linha_CSV,e,B,Itajuba,aberto,2.1256,B,31.6667,30,2.0263
+CSH6_Gannet,com_linha_CSV,e,B,Itajuba,fonte,1.9775,B,23.1667,13,1.8877
+CSH6_Gannet,com_linha_CSV,f,A,Pocos,aberto,2.7937,C,20.6667,8,2.6563
+CSH6_Gannet,com_linha_CSV,f,A,Pocos,fonte,2.4751,C,28.6667,24,2.3214
+CSH6_Gannet,com_linha_CSV,f,B,Itajuba,aberto,2.954,C,28.1667,23,2.6549
+CSH6_Gannet,com_linha_CSV,f,B,Itajuba,fonte,2.5433,C,20.6667,8,2.3485

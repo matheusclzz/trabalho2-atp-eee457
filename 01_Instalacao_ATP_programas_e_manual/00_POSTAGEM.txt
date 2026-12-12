@@ -1,0 +1,3 @@
+Material para instalar o ATP (titulo original da pasta: "Material ATP").
+ATPDraw 7.8 (p1 e p4), solver atpmingw 2024 (tpbigm/tpgigm), manual do ATPDraw 7.8 e guia "how to run ATP".
+Obs.: enelts.acp aqui e identico ao da pasta 03.

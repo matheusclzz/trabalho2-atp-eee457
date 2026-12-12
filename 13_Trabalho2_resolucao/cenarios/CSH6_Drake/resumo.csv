@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CSH6_Drake,sem_linha_PRINCIPAL,e,A,Pocos,aberto,2.1993,A,17.1667,1,2.1305
+CSH6_Drake,sem_linha_PRINCIPAL,e,A,Pocos,fonte,2.046,A,25.6667,18,1.9935
+CSH6_Drake,sem_linha_PRINCIPAL,e,B,Itajuba,aberto,2.4154,B,22.6667,12,2.3112
+CSH6_Drake,sem_linha_PRINCIPAL,e,B,Itajuba,fonte,2.2772,B,31.1667,29,2.1984
+CSH6_Drake,sem_linha_PRINCIPAL,f,A,Pocos,aberto,3.0563,C,28.1667,23,2.7558
+CSH6_Drake,sem_linha_PRINCIPAL,f,A,Pocos,fonte,2.6731,C,19.6667,6,2.4514
+CSH6_Drake,sem_linha_PRINCIPAL,f,B,Itajuba,aberto,3.3567,C,19.6667,6,3.0752
+CSH6_Drake,sem_linha_PRINCIPAL,f,B,Itajuba,fonte,3.1265,C,19.1667,5,2.8324

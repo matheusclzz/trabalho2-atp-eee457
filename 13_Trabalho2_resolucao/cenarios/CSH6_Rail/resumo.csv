@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CSH6_Rail,sem_linha_PRINCIPAL,e,A,Pocos,aberto,2.1963,A,17.1667,1,2.125
+CSH6_Rail,sem_linha_PRINCIPAL,e,A,Pocos,fonte,2.0402,A,25.6667,18,1.9871
+CSH6_Rail,sem_linha_PRINCIPAL,e,B,Itajuba,aberto,2.4105,B,22.6667,12,2.3061
+CSH6_Rail,sem_linha_PRINCIPAL,e,B,Itajuba,fonte,2.273,B,31.1667,29,2.1934
+CSH6_Rail,sem_linha_PRINCIPAL,f,A,Pocos,aberto,3.0463,C,28.1667,23,2.7432
+CSH6_Rail,sem_linha_PRINCIPAL,f,A,Pocos,fonte,2.6677,C,19.6667,6,2.4451
+CSH6_Rail,sem_linha_PRINCIPAL,f,B,Itajuba,aberto,3.3445,C,19.6667,6,3.0554
+CSH6_Rail,sem_linha_PRINCIPAL,f,B,Itajuba,fonte,3.1146,C,19.1667,5,2.8135

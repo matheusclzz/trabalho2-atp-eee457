@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CSH7_Ortolan,com_linha_CSV,e,A,Pocos,aberto,2.1753,A,25.6667,18,2.0933
+CSH7_Ortolan,com_linha_CSV,e,A,Pocos,fonte,2.0105,A,25.6667,18,1.9395
+CSH7_Ortolan,com_linha_CSV,e,B,Itajuba,aberto,2.2429,C,28.1667,23,2.1559
+CSH7_Ortolan,com_linha_CSV,e,B,Itajuba,fonte,2.1006,C,20.1667,7,2.0263
+CSH7_Ortolan,com_linha_CSV,f,A,Pocos,aberto,2.9812,C,28.1667,23,2.6791
+CSH7_Ortolan,com_linha_CSV,f,A,Pocos,fonte,2.5626,C,28.6667,24,2.3512
+CSH7_Ortolan,com_linha_CSV,f,B,Itajuba,aberto,3.0406,C,28.1667,23,2.7644
+CSH7_Ortolan,com_linha_CSV,f,B,Itajuba,fonte,2.7044,C,19.6667,6,2.4739

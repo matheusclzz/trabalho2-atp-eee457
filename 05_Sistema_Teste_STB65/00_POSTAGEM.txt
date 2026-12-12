@@ -1,0 +1,3 @@
+Sistema teste baseado no Sul Sudeste do Brasil, junto com um pdf explicando a configuracao da rede
+(titulo original da postagem)
+Obs.: stb65_1.acp aqui e identico ao stb65_1.acp da pasta 07.

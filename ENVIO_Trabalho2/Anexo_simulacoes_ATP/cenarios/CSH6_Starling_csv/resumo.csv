@@ -1,0 +1,9 @@
+cenario,eq,item,caso,lado,no,pico_max_pu,fase,tclose_ms,k,pico_medio_pu
+CSH6_Starling,com_linha_CSV,e,A,Pocos,aberto,2.013,B,29.1667,25,1.9325
+CSH6_Starling,com_linha_CSV,e,A,Pocos,fonte,1.8713,C,26.1667,19,1.7909
+CSH6_Starling,com_linha_CSV,e,B,Itajuba,aberto,2.1236,B,31.6667,30,2.0241
+CSH6_Starling,com_linha_CSV,e,B,Itajuba,fonte,1.9746,B,23.1667,13,1.8858
+CSH6_Starling,com_linha_CSV,f,A,Pocos,aberto,2.7932,C,20.6667,8,2.6545
+CSH6_Starling,com_linha_CSV,f,A,Pocos,fonte,2.4756,C,28.6667,24,2.3195
+CSH6_Starling,com_linha_CSV,f,B,Itajuba,aberto,2.9547,C,28.1667,23,2.6534
+CSH6_Starling,com_linha_CSV,f,B,Itajuba,fonte,2.543,C,20.6667,8,2.3475

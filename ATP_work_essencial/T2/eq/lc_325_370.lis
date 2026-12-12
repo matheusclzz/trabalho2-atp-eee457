@@ -1,0 +1,291 @@
+   ---   19   cards of disk file read into card cache cells  1   onward.
+Alternative Transients Program (ATP), Salford 80386 translation.  All rights reserved by Can/Am user group of Portland, Oregon, USA.
+ Date (dd-mth-yy) and time of day (hh.mm.ss) = 12-Dec-26  19:11:09    Name of disk plot file is  lc_325_370.pl4
+Consult the 860-page ATP Rule Book of the Can/Am EMTP User Group in Portland,  Oregon, USA.  Source code date is 13 March 2019.
+Size of LABCOM tables = 345787 Kilobytes.  VARDIM List Sizes follow:   100K  120K  500K  20K  2000K  50K  200K
+ 2000K  10K  16K  3K  12K 1000K  2K 2000K  3200  360  1016 2000K 2000K  12K 1000K 2000K  36  240K 2000K  100K 2000K91170K  39  300K
+--------------------------------------------------+--------------------------------------------------------------------------------
+Descriptive interpretation of input data cards.   |  Input data card images are shown below, all 80 columns, character by character
+                                                  0         1         2         3         4         5         6         7         8
+                                                  012345678901234567890123456789012345678901234567890123456789012345678901234567890
+--------------------------------------------------+--------------------------------------------------------------------------------
+Comment card.   Card index = 1.                   |C data:lc_325_370.atp
+Marker card preceding new EMTP data case.         |BEGIN NEW DATA CASE
+Compute overhead line constants.  Limit = 832     |LINE CONSTANTS
+Request for metric (not English) units.           |METRIC
+Line conductor card.  3.750E-01  6.630E-02     4  |  1 .375   .0663 4           2.959 -9.771526.631929.981925
+Line conductor card.  3.750E-01  6.630E-02     4  |  1 .375   .0663 4           2.959-10.228526.631929.981925
+Line conductor card.  3.750E-01  6.630E-02     4  |  1 .375   .0663 4           2.959    -10.26.236159.586151
+Line conductor card.  3.750E-01  6.630E-02     4  |  2 .375   .0663 4           2.959   .228531.5319214.88192
+Line conductor card.  3.750E-01  6.630E-02     4  |  2 .375   .0663 4           2.959  -.228531.5319214.88192
+Line conductor card.  3.750E-01  6.630E-02     4  |  2 .375   .0663 4           2.959-4.8E-1731.1361514.48615
+Line conductor card.  3.750E-01  6.630E-02     4  |  3 .375   .0663 4           2.959 10.228526.631929.981925
+Line conductor card.  3.750E-01  6.630E-02     4  |  3 .375   .0663 4           2.959  9.771526.631929.981925
+Line conductor card.  3.750E-01  6.630E-02     4  |  3 .375   .0663 4           2.959     10.26.236159.586151
+Line conductor card.  5.000E-01  2.865E+00     4  |  0   .5   2.865 4           1.105   -8.65    36.4   23.96
+Line conductor card.  5.000E-01  2.865E+00     4  |  0   .5   2.865 4           1.105    8.65    36.4   23.96
+Blank card terminates  11  line-conductor cards.  |BLANK CARD ENDING CONDUCTOR CARDS
+Frequency card.  1.000E+03  6.000E+01  1.000E+00  |    1.E3       60.          111111111111         1.                 1
+
+Line conductor table after sorting and initial processing.
+ Table   Phase   Skin effect    Resistance   Reactance data specification     Diameter   Horizontal   Avg height   A10 name of
+   Row  Number        R-type    R (Ohm/km)   X-type      X(Ohm/km) or GMR     (  cm  )     X (mtrs)     Y (mtrs)   conductor
+     1       1        .37500        .06630        4               .000000      2.95900       -9.771       15.532
+     2       2        .37500        .06630        4               .000000      2.95900        0.229       20.432
+     3       3        .37500        .06630        4               .000000      2.95900       10.229       15.532
+     4       1        .37500        .06630        4               .000000      2.95900      -10.229       15.532
+     5       1        .37500        .06630        4               .000000      2.95900      -10.000       15.136
+     6       2        .37500        .06630        4               .000000      2.95900       -0.229       20.432
+     7       2        .37500        .06630        4               .000000      2.95900        0.000       20.036
+     8       3        .37500        .06630        4               .000000      2.95900        9.771       15.532
+     9       3        .37500        .06630        4               .000000      2.95900       10.000       15.136
+    10       0        .50000       2.86500        4               .000000      1.10500       -8.650       28.107
+    11       0        .50000       2.86500        4               .000000      1.10500        8.650       28.107
+
+Matrices are for earth resistivity = 1.00000000E+03  Ohm-meters  and frequency 6.00000000E+01  Hz.   Correction factor =
+1.00000000E-06
+
+Inverted susceptance matrix,  in units of Ohm-kmeter  for the system of physical conductors.
+Rows and columns proceed in the same order as the sorted input.
+
+   1  3.647314E+05
+
+   2  5.767270E+04  3.778054E+05
+
+   3  2.926186E+04  5.767270E+04  3.647314E+05
+
+   4  2.011742E+05  5.609938E+04  2.850538E+04  3.647314E+05
+
+   5  2.005590E+05  5.565512E+04  2.844341E+04  2.005590E+05  3.635007E+05
+
+   6  5.930133E+04  2.142460E+05  5.609938E+04  5.767270E+04  5.719727E+04  3.778054E+05
+
+   7  5.874343E+04  2.137800E+05  5.709148E+04  5.709148E+04  5.668931E+04  2.137800E+05  3.768728E+05
+
+   8  3.004626E+04  5.930133E+04  2.011742E+05  2.926186E+04  2.920744E+04  5.767270E+04  5.874343E+04  3.647314E+05
+
+   9  2.920744E+04  5.719727E+04  2.005590E+05  2.844341E+04  2.839844E+04  5.565512E+04  5.668931E+04  2.005590E+05  3.635007E+05
+
+  10  5.915322E+04  6.847704E+04  3.528829E+04  5.898480E+04  5.718077E+04  6.980885E+04  6.767727E+04  3.591106E+04  3.475989E+04
+
+      4.399765E+05
+
+  11  3.591106E+04  6.980885E+04  5.898480E+04  3.528829E+04  3.475989E+04  6.847704E+04  6.767727E+04  5.915322E+04  5.718077E+04
+
+      5.834617E+04  4.399765E+05
+
+Susceptance matrix,  in units of  [mhos/kmeter ]  for the system of physical conductors.
+Rows and columns proceed in the same order as the sorted input.
+
+   1  4.546900E-06
+
+   2 -7.787034E-08  4.548344E-06
+
+   3 -2.563766E-08 -8.061021E-08  4.540681E-06
+
+   4 -1.570486E-06 -6.748750E-08 -2.233631E-08  4.540681E-06
+
+   5 -1.567664E-06 -6.658612E-08 -2.344462E-08 -1.570524E-06  4.546729E-06
+
+   6 -9.330509E-08 -1.566190E-06 -6.748750E-08 -8.061021E-08 -7.883066E-08  4.548344E-06
+
+   7 -9.057834E-08 -1.564020E-06 -7.703944E-08 -7.703944E-08 -7.761243E-08 -1.564020E-06  4.552297E-06
+
+   8 -2.967345E-08 -9.330509E-08 -1.570486E-06 -2.563766E-08 -2.718318E-08 -7.787034E-08 -9.057834E-08  4.546900E-06
+
+   9 -2.718318E-08 -7.883066E-08 -1.570524E-06 -2.344462E-08 -2.507871E-08 -6.658612E-08 -7.761243E-08 -1.567664E-06  4.546729E-06
+
+  10 -1.428383E-07 -1.481851E-07 -4.793730E-08 -1.462460E-07 -1.228434E-07 -1.670494E-07 -1.380549E-07 -5.059603E-08 -4.417256E-08
+
+      2.436453E-06
+
+  11 -5.059603E-08 -1.670494E-07 -1.462460E-07 -4.793730E-08 -4.417256E-08 -1.481851E-07 -1.380549E-07 -1.428383E-07 -1.228434E-07
+
+     -2.002931E-07  2.436453E-06
+
+Inverted susceptance matrix,  in units of Ohm-kmeter  for the system of equivalent phase conductors.
+Rows and columns proceed in the same order as the sorted input.
+
+   1  2.457524E+05
+
+   2  4.442501E+04  2.495178E+05
+
+   3  2.086045E+04  4.442501E+04  2.457524E+05
+
+Inverted susceptance matrix,  in units of Ohm-kmeter  for symmetrical components of the equivalent phase conductor
+Rows proceed in the sequence  (0, 1, 2),  (0, 1, 2),  etc.;  columns proceed in the sequence  (0, 2, 1),  (0, 2, 1),  etc.
+This is traditional order dating to the 1960s.  Then the matrix is symmetric.  Very clever.  But persons who want to avoid the
+associated confusion -- persons who prefer to tolerate the need for a full matrix in exchange for columns that are ordered the same
+as the rows  --  are referred to  BSSR  (BEGIN SPREADSHEET REQUESTS)  for separate output of an "s" matrix (e.g., Rectangular[Zs]).
+
+   0  3.201478E+05
+      0.000000E+00
+
+   1 -4.554993E+03  7.227285E+03
+      7.889479E+03  1.251803E+04
+
+   2 -4.554993E+03  2.104373E+05  7.227285E+03
+     -7.889479E+03 -2.653414E-12 -1.251803E+04
+
+Susceptance matrix,  in units of  [mhos/kmeter ]  for the system of equivalent phase conductors.
+Rows and columns proceed in the same order as the sorted input.
+
+   1  4.216961E-06
+
+   2 -7.099201E-07  4.260524E-06
+
+   3 -2.296194E-07 -7.099201E-07  4.216961E-06
+
+Susceptance matrix,  in units of  [mhos/kmeter ]  for symmetrical components of the equivalent phase conductor
+Rows proceed in the sequence  (0, 1, 2),  (0, 1, 2),  etc.;  columns proceed in the sequence  (0, 2, 1),  (0, 2, 1),  etc.
+
+   0  3.131842E-06
+      0.000000E+00
+
+   1  7.278966E-08 -1.673607E-07
+     -1.260754E-07 -2.898773E-07
+
+   2  7.278966E-08  4.781302E-06 -1.673607E-07
+      1.260754E-07  6.027559E-23  2.898773E-07
+
+Impedance matrix,  in units of Ohms/kmeter  for the system of physical conductors.
+Rows and columns proceed in the same order as the sorted input.
+
+   1  1.260641E-01
+      9.305385E-01
+
+   2  5.836561E-02  1.258388E-01
+      4.145905E-01  9.307758E-01
+
+   3  5.847368E-02  5.836561E-02  1.260641E-01
+      3.703232E-01  4.145905E-01  9.305385E-01
+
+   4  5.848027E-02  5.836547E-02  5.847337E-02  1.260641E-01
+      6.552375E-01  4.118505E-01  3.686198E-01  9.305385E-01
+
+   5  5.848944E-02  5.837464E-02  5.848267E-02  5.848944E-02  1.260825E-01
+      6.552281E-01  4.120369E-01  3.694427E-01  6.552281E-01  9.305193E-01
+
+   6  5.836576E-02  5.825491E-02  5.836547E-02  5.836561E-02  5.837479E-02  1.258388E-01
+      4.174083E-01  6.554748E-01  4.118505E-01  4.145905E-01  4.147279E-01  9.307758E-01
+
+   7  5.837478E-02  5.826396E-02  5.837464E-02  5.837464E-02  5.838382E-02  5.826396E-02  1.258569E-01
+      4.171729E-01  6.554658E-01  4.143083E-01  4.143083E-01  4.145714E-01  6.554658E-01  9.307566E-01
+
+   8  5.847397E-02  5.836576E-02  5.848027E-02  5.847368E-02  5.848297E-02  5.836561E-02  5.837478E-02  1.260641E-01
+      3.720660E-01  4.174083E-01  6.552375E-01  3.703232E-01  3.711649E-01  4.145905E-01  4.171729E-01  9.305385E-01
+
+   9  5.848297E-02  5.837479E-02  5.848944E-02  5.848267E-02  5.849197E-02  5.837464E-02  5.838382E-02  5.848944E-02  1.260825E-01
+      3.711649E-01  4.147279E-01  6.552281E-01  3.694427E-01  3.703040E-01  4.120369E-01  4.145714E-01  6.552281E-01  9.305193E-01
+
+  10  5.819164E-02  5.807935E-02  5.818628E-02  5.819162E-02  5.820064E-02  5.807947E-02  5.808836E-02  5.818654E-02  5.819540E-02
+      4.053155E-01  4.109387E-01  3.611358E-01  4.050248E-01  4.028620E-01  4.131673E-01  4.103246E-01  3.624058E-01  3.610139E-01
+
+      2.922949E+00
+      1.007609E+00
+
+  11  5.818654E-02  5.807947E-02  5.819162E-02  5.818628E-02  5.819540E-02  5.807935E-02  5.808836E-02  5.819164E-02  5.820064E-02
+      3.624058E-01  4.131673E-01  4.050248E-01  3.611358E-01  3.610139E-01  4.109387E-01  4.103246E-01  4.053155E-01  4.028620E-01
+
+      5.790364E-02  2.922949E+00
+      3.818652E-01  1.007609E+00
+
+Inverted impedance matrix,  in units of  [mho-kmeter ]  for the system of physical conductors.
+Rows and columns proceed in the same order as the sorted input.
+
+   1  5.827161E-01
+     -2.520644E+00
+
+   2  5.864332E-05  5.852798E-01
+      9.053674E-02 -2.535710E+00
+
+   3  2.861719E-03 -8.080237E-04  5.806595E-01
+      6.109382E-02  9.388246E-02 -2.513062E+00
+
+   4 -2.593994E-01  1.538635E-03  3.301957E-03  5.806595E-01
+      9.091530E-01  8.586096E-02  5.992280E-02 -2.513062E+00
+
+   5 -2.594838E-01  1.377412E-03  2.629959E-03 -2.604794E-01  5.804813E-01
+      9.084058E-01  8.545164E-02  6.150631E-02  9.121331E-01 -2.514529E+00
+
+   6 -2.823100E-03 -2.558969E-01  1.538635E-03 -8.080237E-04 -7.420673E-04  5.852798E-01
+      9.954863E-02  8.904230E-01  8.586096E-02  9.388246E-02  9.299507E-02 -2.535710E+00
+
+   7 -2.615756E-03 -2.556816E-01 -3.670709E-04 -3.670709E-04 -9.649141E-04 -2.556816E-01  5.855700E-01
+      9.729595E-02  8.881515E-01  9.115068E-02  9.115068E-02  9.161273E-02  8.881515E-01 -2.539983E+00
+
+   8  2.249892E-03 -2.823100E-03 -2.593994E-01  2.861719E-03  2.071892E-03  5.864332E-05 -2.615756E-03  5.827161E-01
+      6.261552E-02  9.954863E-02  9.091530E-01  6.109382E-02  6.290448E-02  9.053674E-02  9.729595E-02 -2.520644E+00
+
+   9  2.071892E-03 -7.420673E-04 -2.604794E-01  2.629959E-03  1.740623E-03  1.377412E-03 -9.649141E-04 -2.594838E-01  5.804813E-01
+      6.290448E-02  9.299507E-02  9.121331E-01  6.150631E-02  6.352200E-02  8.545164E-02  9.161273E-02  9.084058E-01 -2.514529E+00
+
+  10 -3.187188E-02 -3.087725E-02 -1.900695E-02 -3.286263E-02 -3.004667E-02 -3.318316E-02 -2.935283E-02 -1.896024E-02 -1.852962E-02
+      8.674584E-03  8.841182E-03  6.747209E-03  8.703473E-03  8.682195E-03  8.800644E-03  8.732013E-03  6.706592E-03  6.669042E-03
+
+      3.280960E-01
+     -8.044261E-02
+
+  11 -1.896024E-02 -3.318316E-02 -3.286263E-02 -1.900695E-02 -1.852962E-02 -3.087725E-02 -2.935283E-02 -3.187188E-02 -3.004667E-02
+      6.706592E-03  8.800644E-03  8.703473E-03  6.747209E-03  6.669042E-03  8.841182E-03  8.732013E-03  8.674584E-03  8.682195E-03
+
+     -5.252085E-03  3.280960E-01
+     -8.212998E-03 -8.044261E-02
+
+Impedance matrix,  in units of Ohms/kmeter  for the system of equivalent phase conductors.
+Rows and columns proceed in the same order as the sorted input.
+
+   1  1.488455E-01
+      6.855335E-01
+
+   2  1.314972E-01  1.599733E-01
+      3.495016E-01  6.782250E-01
+
+   3  1.256914E-01  1.314972E-01  1.488455E-01
+      3.090171E-01  3.495016E-01  6.855335E-01
+
+Modal parameters at frequency  FREQ = 6.00000000E+01 Hz
+ Mode    Resistance     Reactance   Susceptance   The surge impedance in units of Ohms.      Lossless  and  actual     Attenuation
+           Ohms/km       Ohms/km        s/km          real          imag       lossless     velocity in [km/sec]       nepers/km
+    1  4.086539E-01  1.347844E+00  3.146971E-06  6.617591E+02 -9.811444E+01  6.544453E+02  1.830480E+05  1.810249E+05  3.087633E-04
+    2  2.315404E-02  3.765164E-01  4.446580E-06  2.911279E+02 -8.943072E+00  2.909905E+02  2.913574E+05  2.912199E+05  3.976609E-05
+    3  2.289996E-02  3.178081E-01  5.100904E-06  2.497700E+02 -8.987054E+00  2.496082E+02  2.960909E+05  2.958992E+05  4.584210E-05
+
+Eigenvector matrix  [Ti]  for current transformation:  I-phase = [Ti]*I-mode.   First the real part, row by row:
+  6.04290998907376E-01 -7.07106781186547E-01 -4.06897269505906E-01
+  5.19292573872429E-01 -1.51323359903059E-15  8.17844254205700E-01
+  6.04290998907376E-01  7.07106781186548E-01 -4.06897269505904E-01
+
+Finally,  the imaginary part,  row by row:
+  0.00000000000000E+00  0.00000000000000E+00  0.00000000000000E+00
+  0.00000000000000E+00  0.00000000000000E+00  0.00000000000000E+00
+  0.00000000000000E+00  0.00000000000000E+00  0.00000000000000E+00
+
+Z-surge in the phase domain.  Resistance and the imaginary part of  [Ti]  are ignored.
+ 3.991607288380980E+02
+ 1.400874965573918E+02 4.008075624907738E+02
+ 1.081701886059008E+02 1.400874965573918E+02 3.991607288380982E+02
+
+Impedance matrix,  in units of Ohms/kmeter  for symmetrical components of the equivalent phase conductor
+Rows proceed in the sequence  (0, 1, 2),  (0, 1, 2),  etc.;  columns proceed in the sequence  (0, 2, 1),  (0, 2, 1),  etc.
+
+   0  4.116787E-01
+      1.355111E+00
+
+   1 -1.239936E-02 -2.540294E-02
+     -6.410360E-04  1.485258E-02
+
+   2  6.754833E-03  2.299280E-02  2.556418E-02
+     -1.041764E-02  3.470905E-01  1.457330E-02
+
+Sequence       Surge impedance       Attenuation   velocity    Wavelength   Resistance    Reactance   Susceptance
+         magnitude(Ohm) angle(degr.)    db/km        km/sec        km          Ohm/km        Ohm/km      mho/km
+   Zero :  6.72469E+02 -8.44931E+00  2.68788E-03  1.80967E+05  3.01611E+03  4.11679E-01  1.35511E+00  3.13184E-06
+Positive:  2.69727E+02 -1.89499E+00  3.70416E-04  2.92482E+05  4.87470E+03  2.29928E-02  3.47091E-01  4.78130E-06
+
+Blank card terminating frequency cards.           |BLANK CARD ENDING FREQUENCY CARDS
+Blank card ending  "LINE CONSTANTS"  cases.       |BLANK CARD ENDING LINE CONSTANT
+Timing figures characterizing central processor (CP) solution speed.  ----------------------------   CP sec  Wait sec  Real sec
+
+                                                                                          Totals      0.016     0.000     0.016
+
