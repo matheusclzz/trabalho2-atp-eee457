@@ -158,3 +158,26 @@
 - `ENVIO_Trabalho2/` (`scripts/montar_envio.py`; PDF exportado pelo Word): .docx, .pdf (10 páginas), LEIA-ME.txt e `Anexo_simulacoes_ATP/` com os CSVs e, para os 48 casos (20 cenários × 2 equivalentes + 8 da sensibilidade de para-raios), `pior_e.atp`, `pior_f.atp`, `varredura.csv` e `resumo.csv`.
   - Teste: `CSH6_Bluejay/pior_f.atp` do anexo, rodado sozinho em `C:\ATP\work\T2\teste_envio`, reproduz o pico de 3,344 pu.
 - Pendente: nomes do grupo na capa (no .docx e no .pdf).
+
+## 13/12/2026 — Validação do montador contra o ATPDraw do professor
+
+- `scripts/validar_montador_ssj.py` → `validacao_montador_ssj.csv`. Montei com o `montar_t2.py` o exemplo da pasta 10: LT São Simão–Jaguara com os cartões JMarti do STB-65, equivalentes da Tabela 1 do PDF, fechamento em 16,6667 ms. Comparei com a Tabela 5 do PDF, que o professor obteve no ATPDraw.
+- **Maior diferença: 0,026 pu nos 12 picos.** Terminal aberto: 2,583/1,904/2,161 pu contra 2,57/1,93/2,16 (energização por Jaguara) e 2,245/2,216/2,157 contra 2,26/2,20/2,16 (por S. Simão).
+- A diferença residual vem dos cartões da linha: usei os da rede STB-65; o exemplo do professor elimina os para-raios (PhNo = 0).
+- Conclusão: o `.atp` gerado por script equivale ao circuito montado no ATPDraw.
+
+## 13/12/2026 — Critérios (b)/(c) no ATP, sensibilidade ao modelo de linha e caso no ATPDraw
+
+- **(b) e (c) simulados no ATP com a linha carregada** (`scripts/carga_atp.py` → `carga_atp.csv`): fonte ideal de 1 pu em Poços, a LT e uma carga de impedância constante em Itajubá (921 MW, fp 0,92 a 1 pu). As potências vêm da solução fasorial de regime do `.lis`.
+  - **Bergeron:** |Vr| a até 0,011 % e perdas a até 2,2 % do quadripolo em Python.
+  - **JMarti:** |Vr| a até 0,27 %, mas as perdas saem erradas, de −5,1 a +5,0 MW, com valores negativos. O ajuste em frequência não resolve perdas de cerca de 0,5 % da potência transmitida. Conclusão: JMarti fica para os transitórios; os critérios de regime saem do quadripolo, conferido em Bergeron.
+- **Sensibilidade dos transitórios ao modelo de linha** (`scripts/sens_bergeron.py` → `sens_bergeron.csv`): varredura completa em Bergeron para CST4, CSH6 e CSH7 Bluejay. Diferença em (e) de −0,032 a −0,003 pu e em (f) de −0,047 a +0,030 pu. A ordem entre configurações se mantém.
+- **Validação do montador contra o ATPDraw do professor** (`validar_montador_ssj.py` → `validacao_montador_ssj.csv`): o exemplo S. Simão–Jaguara montado pelo script reproduz a Tabela 5 do professor com diferença máxima de 0,026 pu.
+- **Caso vencedor montado na interface do ATPDraw 7.8** (`atpdraw/T2_CSH6_Bluejay.acp`). Partiu do `.acp` do exemplo do professor:
+  - LINERL3S de Poços e Itajubá trocados;
+  - 8 LCC trocados para 500CSH6 6×Bluejay (18 subcondutores e 2 para-raios, colados na aba Data e exportados/importados como `CSH6_Bluejay.alc`), com 23,33 e 46,67 km;
+  - textos atualizados; rodado com F2.
+  - Arquivos gerados pelo ATPDraw (`.atp`, `.pch`, `.lis`) copiados em `atpdraw/`. Figuras: `figuras/fig_atpdraw_circuito.png` (do metafile do ATPDraw), `fig_atpdraw_lcc_model.png` e `fig_atpdraw_lcc_data.png`.
+  - `validar_atpdraw.py` → `validacao_atpdraw.csv`: ATPDraw × script com fechamento em 16,67 ms dá diferença máxima de 0,089 pu por fase. A causa é a orientação da transposição: no `.acp` do professor, o caso A energiza pela ponta d. Com a mesma orientação, a diferença cai para 0,047 pu.
+  - Observação: o ATPDraw manteve os nomes de nó antigos da fonte e do disjuntor (SSFON, SSLT etc.) onde houve conflito de nomes. Eletricamente é o mesmo circuito.
+- Relatório: nova Seção 3.4 (ATPDraw: 2 figuras e a validação), conferência de (b)/(c) no ATP na Seção 6 e sensibilidade Bergeron na Seção 5.3. Agora tem 12 páginas, 11 tabelas e 8 figuras. `ENVIO_Trabalho2` regenerado; o anexo inclui `atpdraw/` e os novos CSVs.

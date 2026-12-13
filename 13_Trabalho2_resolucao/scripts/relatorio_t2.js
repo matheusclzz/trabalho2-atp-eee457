@@ -30,6 +30,10 @@ const cr = lerCSV("criterios_regime.csv");
 const ar = lerCSV("areas.csv");
 const z0 = lerCSV("sens_z0.csv");
 const osc = lerCSV("oscilacao_vencedor.csv");
+const vssj = lerCSV("validacao_montador_ssj.csv");
+const vadr = lerCSV("validacao_atpdraw.csv");
+const carga = lerCSV("carga_atp.csv");
+const sberg = lerCSV("sens_bergeron.csv");
 
 const f = (x, d = 2) => Number(x).toFixed(d).replace(".", ",").replace(/^-/, "−");
 const fi = (x) => Math.round(Number(x)).toLocaleString("pt-BR").replace(/\./g, "\u00A0");
@@ -196,6 +200,19 @@ C.push(tabela(["Linha", "Aberto (A), ATP", "Aberto (A), Python", "Aberto (B), AT
 C.push(legenda("Tabela", "Efeito Ferranti com os equivalentes (pu). A: energiza por Poços; B: energiza por Itajubá. Faixa sobre os cabos de cada configuração."));
 C.push(P(`O desvio máximo nos 20 cenários é de ${f(mx(reg.map((r) => Math.abs(r.desvio_pct))), 2)} %, bem abaixo do limite de 2 % que adotamos para trocar o JMarti por Bergeron. Diferente do corredor de 6 fases do T1, o JMarti funcionou também nas torres planas de 6 subcondutores. A tensão no terminal aberto cresce com a capacitância da linha: as alternativas de SIL maior partem de um regime mais alto, e isso antecipa o resultado de (e) e (f).`));
 
+C.push(H2("3.4 Implementação no ATPDraw"));
+C.push(P("O circuito vencedor também foi montado na interface do ATPDraw 7.8 (projeto atpdraw/T2_CSH6_Bluejay.acp, no anexo). Partimos do projeto do exemplo do professor, que tem exatamente esta topologia. Trocamos os equivalentes LINERL3S de Poços e Itajubá, os oito LCC (quatro trechos por caso) pela geometria da 500CSH6 com 6×Bluejay (aba Data com os 18 subcondutores e os 2 para-raios; comprimentos de 23,33 e 46,67 km) e os textos. O ATPDraw calculou os LCC (Internal calculation) e rodou o caso (F2)."));
+C.push(figura("figuras/fig_atpdraw_circuito.png"));
+C.push(legenda("Figura", "Circuito no ATPDraw: fonte de 1 pu, equivalente de 60 Hz (LINERL3S), disjuntor e a LT em grupo (4 trechos LCC JMarti com transposição). Os dois casos estão no mesmo arquivo e são independentes."));
+C.push(new Table({ width: { size: W, type: WidthType.DXA }, columnWidths: [W / 2, W / 2], borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE }, insideHorizontal: { style: BorderStyle.NONE }, insideVertical: { style: BorderStyle.NONE } },
+  rows: [new TableRow({ children: ["figuras/fig_atpdraw_lcc_model.png", "figuras/fig_atpdraw_lcc_data.png"].map((a) => new TableCell({ width: { size: W / 2, type: WidthType.DXA }, borders: { top: { style: BorderStyle.NONE }, bottom: { style: BorderStyle.NONE }, left: { style: BorderStyle.NONE }, right: { style: BorderStyle.NONE } }, children: [figura(a, 8.0)] })) })] }));
+C.push(legenda("Figura", "Diálogo do LCC no ATPDraw (trecho a): à esquerda, o modelo JMarti (ρ = 1000 Ω·m, 0,01 Hz, 8 décadas, 10 pontos por década, matriz T a 10 kHz); à direita, a geometria dos subcondutores Bluejay (raios, resistência, posição na torre e no meio do vão)."));
+const vsMax = mx(vssj.map((r) => Math.abs(r.dif_pu)));
+const vaMax = mx(vadr.map((r) => Math.abs(r.dif_pu))), voMax = mx(vadr.map((r) => Math.abs(r.dif_mesma_orient_pu)));
+C.push(P([`As varreduras do trabalho (milhares de simulações) foram geradas por script, com o mesmo formato de cartões que o ATPDraw escreve. Duas conferências mostram que os dois caminhos dão o mesmo modelo. `,
+  B("(i)"), ` Montado pelo script, o exemplo São Simão–Jaguara do professor reproduz os picos que ele obteve no ATPDraw com diferença máxima de ${f(vsMax, 3)} pu nos 12 valores da Tabela 5 dele. `,
+  B("(ii)"), ` O caso vencedor rodado no ATPDraw e no script, com fechamento em 16,67 ms, difere no máximo ${f(vaMax, 3)} pu por fase. Essa diferença vem da orientação da transposição: no arquivo do professor, o caso A energiza a linha pela ponta oposta. Com a mesma orientação, a diferença cai para ${f(voMax, 3)} pu, que é o resíduo de cada programa fazer o seu próprio ajuste JMarti. A orientação só redistribui o pico entre as fases, e o critério (e) usa o pior lado.`]));
+
 // 4. Premissas
 C.push(H1("4. Premissas"));
 C.push(tabela(["Item", "Premissa adotada"], [
@@ -234,13 +251,14 @@ const oe = osc.filter((r) => r.item === "e"), of_ = osc.filter((r) => r.item ===
 const ofA = of_.filter((r) => r.no === "aberto"), ofF = of_.filter((r) => r.no === "fonte");
 const Lita = eqRow("sem_linha_PRINCIPAL", 1503);
 C.push(P([`Depois do fechamento, a indutância do equivalente de Itajubá (L₁ = ${f(Lita.L1_mH, 0)} mH) oscila com a capacitância da linha. A frequência medida pela FFT do caso simulado (tensão menos o regime pós-manobra) é de `,
-  B(`${faixa(osc.map((r) => r.f_dominante_FFT_Hz), 0)} Hz`), `. É baixa em comparação com a onda viajante (cerca de 500 Hz em 140 km), mas fica acima de 60 Hz. O amortecimento é fraco: o ajuste de um modo exponencial dá constante de tempo de ${faixa(osc.map((r) => r.tau_ajuste_ms), 0)} ms, conforme a fase, da ordem de 2L₁/R₁. Somada à onda viajante, essa oscilação mantém picos de 1,5 a 2 pu durante toda a janela simulada, mais de 100 ms depois do fechamento (Figura 3).`]));
+  B(`${faixa(osc.map((r) => r.f_dominante_FFT_Hz), 0)} Hz`), `. É baixa em comparação com a onda viajante (cerca de 500 Hz em 140 km), mas fica acima de 60 Hz. O amortecimento é fraco: o ajuste de um modo exponencial dá constante de tempo de ${faixa(osc.map((r) => r.tau_ajuste_ms), 0)} ms, conforme a fase, da ordem de 2L₁/R₁. Somada à onda viajante, essa oscilação mantém picos de 1,5 a 2 pu durante toda a janela simulada, mais de 100 ms depois do fechamento (figura acima).`]));
 C.push(P([`Em (f), as fases sãs também sobem em regime. É o fator de falta à terra, alto porque a reatância de sequência zero do equivalente de Itajubá é ${f(Lita.X0_sobre_X1, 1)} vezes a de sequência positiva, somado ao efeito Ferranti da linha em vazio. Medida no caso ATP com o disjuntor e a falta fechados desde t = −1 s, a tensão de 60 Hz das fases sãs em regime é de `,
   B(`${faixa(ofA.map((r) => r.regime_60Hz_pu), 2)} pu no terminal aberto`), ` e de ${faixa(ofF.map((r) => r.regime_60Hz_pu), 2)} pu na barra da fonte. O mesmo valor aparece no fim da simulação transitória (${faixa(ofA.map((r) => r.fim_transitorio_60Hz_pu), 2)} pu). Sem a falta, o regime é só o Ferranti (${faixa(oe.filter((r) => r.no === "aberto").map((r) => r.regime_60Hz_pu), 2)} pu). A oscilação de ${f(mn(osc.map((r) => r.f_dominante_FFT_Hz)), 0)} Hz se sobrepõe a essa sobretensão temporária sustentada, e por isso (f) é o critério mais severo. Na prática, ela exigiria resistor de pré-inserção, reatores ou para-raios, fora do escopo deste estudo.`]));
 C.push(H2("5.3 Sensibilidade aos para-raios (sequência zero)"));
 const linZ = CFGS.map((c) => L([`${c} Rail`, ...["T1", "2OPGW", "2EHS"].map((m) => f(zs(m, c).f_pu, 3)), ...["T1", "2OPGW", "2EHS"].map((m) => f(zs(m, c).e_pu, 3))]));
 C.push(tabela(["Linha", "(f) OPGW+EHS", "(f) 2 OPGW", "(f) 2 EHS", "(e) OPGW+EHS", "(e) 2 OPGW", "(e) 2 EHS"], linZ, [16, 14, 14, 14, 14, 14, 14]));
 C.push(legenda("Tabela", "Critérios (e) e (f) (pu) com três conjuntos de para-raios, equivalentes principais. A ordem CST4 < CSH2 < CSH6 < CSH7 em (f) se mantém nos três."));
+C.push(P([`Também testamos o modelo de linha. O JMarti não reproduz as perdas de 60 Hz da linha (Seção 6); para verificar se isso altera o amortecimento da oscilação de 138 Hz, repetimos a varredura completa em Bergeron (parâmetros constantes a 60 Hz) para ${sberg.map((r) => nomeCen(r.cenario)).join(", ")}. A diferença ficou em ${faixa(sberg.map((r) => r.dif_e_pu), 3)} pu em (e) e ${faixa(sberg.map((r) => r.dif_f_pu), 3)} pu em (f), e a ordem entre as configurações se manteve.`]));
 
 // 6. Regime
 C.push(H1("6. Critérios de regime (a) a (d) e tabela geral"));
@@ -265,7 +283,10 @@ const linG = ordemCen.map((c) => {
 });
 C.push(tabela(["Cenário", "SIL (MW)", "(a) I normal (A)", "(b) ΔV (%)", "(c) Perdas (MW)", "(d) P máx (MW)", "(e) (pu)", "(f) (pu)", "Área (%)"], linG, [17, 10, 11, 10, 11, 11, 10, 10, 10], { size: 16 }));
 C.push(legenda("Tabela", "Critérios de todos os cenários, ordenados pela área do radar principal. A linha atual é só referência; sua ampacidade foi estimada como 3 vezes a capacidade por subcondutor do 4×Rail do Desafio2 (3 190/4 = 797,5 A). P máx é o limite teórico da linha isolada, V²/(x₁ℓ)."));
-C.push(P("Os critérios de regime favorecem as linhas de SIL maior e os cabos maiores. A CSH7 tem a menor reatância, e portanto o menor ΔV e a maior P máxima. Bluejay, com a menor resistência, dá as menores perdas em cada torre. A ampacidade satura em 4 000 A, o teto da tabela da EPE para 6 subcondutores, na maioria dos cabos dessas torres. Já (e) e (f) apontam o contrário. Esse conflito é o centro da análise, como o custo no exemplo de 138 kV do professor."));
+
+const cg = carga.filter((r) => r.cenario !== "atual");
+C.push(P([`Os critérios (b) e (c) também foram simulados no ATP, com a linha carregada: fonte ideal de 1 pu em Poços, a LT e uma carga de impedância constante em Itajubá que absorve 921 MW com fp 0,92 a 1 pu (carga_atp.py). Em Bergeron, o ATP reproduz o quadripolo exato: a tensão na carga fica a até ${f(mx(carga.map((r) => Math.abs(r.desvio_Vr_bergeron_pct))), 3)} % e as perdas a até ${f(mx(carga.map((r) => Math.abs(r.desvio_perdas_bergeron_pct))), 1)} %. Para a CSH6 6×Bluejay, ΔV = ${f(carga.find((r) => r.cenario === VENC).dV_bergeron_pct, 2)} % e perdas de ${f(carga.find((r) => r.cenario === VENC).perdas_bergeron_MW, 2)} MW. `,
+  `Com JMarti a tensão também confere (até ${f(mx(carga.map((r) => Math.abs(r.desvio_Vr_jmarti_pct))), 2)} %), mas as perdas não: o ajuste em frequência não resolve perdas da ordem de 0,5 % da potência, e chega a dar valores negativos (${faixa(cg.map((r) => r.perdas_jmarti_MW), 1)} MW). Por isso o JMarti fica para os transitórios e os critérios de regime saem do quadripolo, conferidos em Bergeron.`]));C.push(P("Os critérios de regime favorecem as linhas de SIL maior e os cabos maiores. A CSH7 tem a menor reatância, e portanto o menor ΔV e a maior P máxima. Bluejay, com a menor resistência, dá as menores perdas em cada torre. A ampacidade satura em 4 000 A, o teto da tabela da EPE para 6 subcondutores, na maioria dos cabos dessas torres. Já (e) e (f) apontam o contrário. Esse conflito é o centro da análise, como o custo no exemplo de 138 kV do professor."));
 
 // 7. Radar
 C.push(H1("7. Análise multicritério (radar)"));
@@ -306,6 +327,7 @@ for (const t of [
   "Exemplo do professor: Energização da LT 500 kV São Simão–Jaguara (STB-65), dez. 2026.",
   "EPE-DEE-NT-012/2018-rev1 — Definição de parâmetros iniciais para o planejamento de linhas de transmissão aéreas.",
   "Sistema-teste STB-65 (stb-65.pdf) e aulas de compensação de LT de 500 kV (27/10/2026).",
+  "Projeto ATPDraw do caso vencedor: atpdraw/T2_CSH6_Bluejay.acp (com o .atp, os .pch e o .lis gerados pelo ATPDraw).",
   "Arquivos deste trabalho (pasta 13_Trabalho2_resolucao): DECISOES.md, RESULTADOS.md, equivalentes.csv, validacao_lcc.csv, regime.csv, transitorios.csv, sens_z0.csv, criterios_regime.csv, areas.csv, cenarios/<cenário>/ (.atp, .lis e figuras do pior caso) e scripts/.",
 ]) C.push(item(t));
 

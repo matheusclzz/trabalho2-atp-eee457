@@ -57,6 +57,7 @@ Em (e) e (f), a linha é energizada pelos dois terminais. Vence o cenário de ma
 | `13_Trabalho2_resolucao/figuras/`, `radar_*.png` | figuras do relatório |
 | `ATP_work_essencial/T1/ana/stb65_3.atp` | rede STB-65 completa (do T1), fonte dos cartões da linha atual |
 | `ATP_work_essencial/T2/` | arquivos de trabalho do ATP necessários para regenerar: `lcc/*.lin` (blocos JMarti de cada cenário), `eq/` (LINE CONSTANTS das LTs 102–1503 e 325–370), `base/` (regime da linha atual) |
+| `13_Trabalho2_resolucao/atpdraw/` | **projeto ATPDraw do caso vencedor** (`T2_CSH6_Bluejay.acp`, montado na interface a partir do `.acp` do exemplo do professor) e o `.atp`/`.pch`/`.lis` que o ATPDraw gerou |
 | `ENVIO_Trabalho2/` | o que vai para o professor |
 
 ## 5. Resultados principais (todos em CSV)
@@ -71,6 +72,9 @@ Em (e) e (f), a linha é energizada pelos dois terminais. Vence o cenário de ma
 | `sens_z0.csv` | (e)/(f) com 3 conjuntos de para-raios; a ordem entre as configurações se mantém |
 | `criterios_regime.csv` | (a)–(d) com P = 921 MW e fp = 0,92 |
 | `areas.csv` | notas normalizadas e áreas do radar em 5 variantes |
+| `carga_atp.csv` | (b) e (c) simulados no ATP com a linha carregada: Bergeron reproduz o Python (Vr 0,01 %, perdas 2 %); JMarti não resolve as perdas de 60 Hz |
+| `sens_bergeron.csv` | (e)/(f) com a linha em Bergeron: diferença ≤ 0,05 pu, mesma ordem |
+| `validacao_montador_ssj.csv`, `validacao_atpdraw.csv` | o script reproduz o ATPDraw do professor (0,026 pu) e o caso montado no ATPDraw (0,047 pu com a mesma orientação de transposição) |
 | `oscilacao_vencedor.csv` | oscilação de 137–139 Hz após o fechamento; sobretensão temporária em (f) de 1,63–1,74 pu |
 
 **Leitura física:**

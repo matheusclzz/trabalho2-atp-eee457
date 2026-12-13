@@ -15,6 +15,12 @@ Conteudo
     criterios_regime.csv   : criterios (a)-(d) e SIL
     areas.csv              : notas normalizadas e areas do radar (todas as variantes)
     oscilacao_vencedor.csv : frequencia, amortecimento e sobretensao temporaria do cenario vencedor
+    carga_atp.csv          : criterios (b) e (c) simulados no ATP com a linha carregada (JMarti e Bergeron)
+    sens_bergeron.csv      : (e) e (f) com a linha em Bergeron (sensibilidade ao modelo de linha)
+    validacao_montador_ssj.csv : montador por script x ATPDraw do professor (exemplo S. Simao-Jaguara)
+    validacao_atpdraw.csv  : caso vencedor rodado no ATPDraw x script
+    atpdraw/               : projeto ATPDraw do caso vencedor (T2_CSH6_Bluejay.acp) e os arquivos que o ATPDraw
+                             gerou (.atp, .pch, .lis); o .atp usa $INSERT dos .pch em C:\ATP\ATPDraw\ATP\
     cenarios/<cenario>/    : um por cenario (atual = linha 3xRail do STB-65; <config>_<cabo> = alternativas;
                              sufixo _csv = equivalentes do CSV do GitHub; _2OPGW/_2EHS = sensibilidade de para-raios)
         pior_e.atp  : energizacao no pior instante de fechamento (item e)

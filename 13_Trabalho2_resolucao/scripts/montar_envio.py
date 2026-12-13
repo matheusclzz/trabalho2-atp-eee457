@@ -7,7 +7,8 @@ RAIZ = Path(__file__).resolve().parent.parent
 ENVIO = RAIZ.parent / "ENVIO_Trabalho2"
 NOME = "Trabalho2_Desempenho_LT500_Pocos_Itajuba"
 CSVS = ["sil_cenarios.csv", "equivalentes.csv", "validacao_lcc.csv", "regime.csv", "transitorios.csv", "sens_z0.csv",
-        "criterios_regime.csv", "areas.csv", "oscilacao_vencedor.csv"]
+        "criterios_regime.csv", "areas.csv", "oscilacao_vencedor.csv", "carga_atp.csv", "sens_bergeron.csv",
+        "validacao_montador_ssj.csv", "validacao_atpdraw.csv"]
 
 anexo = ENVIO / "Anexo_simulacoes_ATP"
 if anexo.exists():
@@ -16,6 +17,7 @@ anexo.mkdir(parents=True)
 shutil.copy(RAIZ / f"{NOME}.docx", ENVIO / f"{NOME}.docx")
 for c in CSVS:
     shutil.copy(RAIZ / c, anexo / c)
+shutil.copytree(RAIZ / "atpdraw", anexo / "atpdraw")
 n = 0
 for d in sorted((RAIZ / "cenarios").iterdir()):
     dst = anexo / "cenarios" / d.name
@@ -42,6 +44,12 @@ Conteudo
     criterios_regime.csv   : criterios (a)-(d) e SIL
     areas.csv              : notas normalizadas e areas do radar (todas as variantes)
     oscilacao_vencedor.csv : frequencia, amortecimento e sobretensao temporaria do cenario vencedor
+    carga_atp.csv          : criterios (b) e (c) simulados no ATP com a linha carregada (JMarti e Bergeron)
+    sens_bergeron.csv      : (e) e (f) com a linha em Bergeron (sensibilidade ao modelo de linha)
+    validacao_montador_ssj.csv : montador por script x ATPDraw do professor (exemplo S. Simao-Jaguara)
+    validacao_atpdraw.csv  : caso vencedor rodado no ATPDraw x script
+    atpdraw/               : projeto ATPDraw do caso vencedor (T2_CSH6_Bluejay.acp) e os arquivos que o ATPDraw
+                             gerou (.atp, .pch, .lis); o .atp usa $INSERT dos .pch em C:\\ATP\\ATPDraw\\ATP\\
     cenarios/<cenario>/    : um por cenario (atual = linha 3xRail do STB-65; <config>_<cabo> = alternativas;
                              sufixo _csv = equivalentes do CSV do GitHub; _2OPGW/_2EHS = sensibilidade de para-raios)
         pior_e.atp  : energizacao no pior instante de fechamento (item e)
