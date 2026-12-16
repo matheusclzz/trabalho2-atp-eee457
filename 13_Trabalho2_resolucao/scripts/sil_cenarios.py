@@ -19,5 +19,5 @@ for f in sorted(glob.glob(os.path.join(GH, "Table_4-*_500*.csv"))):
                          b1=r["b1 [μS/km]"], Zc=zc, Pn_MW=V**2 / zc, Inormal_A=r["Normal [A]"]))
 df = pd.DataFrame(rows)
 df["Pn/Pn_atual"] = df["Pn_MW"] / df["Pn_MW"].iloc[0]
-df.round(4).to_csv(OUT, index=False)
+df.round(6).to_csv(OUT, index=False)
 print(df.round(3).to_string())

@@ -97,5 +97,5 @@ def montar(saida: Path, linha: str, tcl_A: float, tcl_B: float, falta=False, tma
           "BLANK BRANCH", "BLANK SWITCH", "BLANK SOURCE", "BLANK OUTPUT", "BLANK PLOT",
           "BEGIN NEW DATA CASE", "BLANK"]
     saida.parent.mkdir(parents=True, exist_ok=True)
-    saida.write_text("\r\n".join(L) + "\r\n", encoding="latin1")
+    saida.write_bytes(("\r\n".join(L) + "\r\n").encode("latin1"))
     return saida

@@ -57,7 +57,7 @@ Em (e) e (f), a linha é energizada pelos dois terminais. Vence o cenário de ma
 | `13_Trabalho2_resolucao/figuras/`, `radar_*.png` | figuras do relatório |
 | `ATP_work_essencial/T1/ana/stb65_3.atp` | rede STB-65 completa (do T1), fonte dos cartões da linha atual |
 | `ATP_work_essencial/T2/` | arquivos de trabalho do ATP necessários para regenerar: `lcc/*.lin` (blocos JMarti de cada cenário), `eq/` (LINE CONSTANTS das LTs 102–1503 e 325–370), `base/` (regime da linha atual) |
-| `13_Trabalho2_resolucao/atpdraw/` | **projeto ATPDraw do caso vencedor** (`T2_CSH6_Bluejay.acp`, montado na interface a partir do `.acp` do exemplo do professor) e o `.atp`/`.pch`/`.lis` que o ATPDraw gerou |
+| `13_Trabalho2_resolucao/atpdraw/` | **projetos ATPDraw do caso vencedor**, montados na interface a partir do `.acp` do exemplo do professor: `T2_CSH6_Bluejay_item_e.acp` (sem defeito) e `T2_CSH6_Bluejay_item_f.acp` (fase A em curto), cada um com a energização pelos dois terminais; `.atp` autocontido e `.lis` de cada um |
 | `ENVIO_Trabalho2/` | o que vai para o professor |
 
 ## 5. Resultados principais (todos em CSV)
@@ -66,15 +66,16 @@ Em (e) e (f), a linha é energizada pelos dois terminais. Vence o cenário de ma
 |---|---|
 | `sil_cenarios.csv` | SIL atual = 920,5 MW; SIL das configurações EPE de 500 kV |
 | `equivalentes.csv` | equivalentes de Poços e Itajubá **sem a linha** (principal) e do CSV do GitHub (sensibilidade); validação com São Simão–Jaguara contra a Tabela 1 do professor (X a até 0,4 %) |
-| `validacao_lcc.csv` | parâmetros por km dos LCC × Desafio2: seq. + a até 0,13 %; **z0 com desvio sistemático** (r0 +10 a +13 %, x0 −5 a −6 %, por causa dos para-raios não especificados pela EPE; aceito pelo revisor) |
+| `validacao_lcc.csv` | parâmetros por km dos LCC × Desafio2: seq. + a até 0,13 %; z0 com desvio sistemático (r0 +10 a +13 %, x0 −5 a −6 %) porque usamos os dois para-raios contínuos; com o cabo de aço seccionado o desvio cai a 2,3 % (`robustez_ehs.csv`) |
 | `regime.csv` | Ferranti ATP × quadripolo exato em Python: desvio máximo de 0,31 % |
 | `transitorios.csv` | (e) e (f) por cenário e por equivalente |
 | `sens_z0.csv` | (e)/(f) com 3 conjuntos de para-raios; a ordem entre as configurações se mantém |
 | `criterios_regime.csv` | (a)–(d) com P = 921 MW e fp = 0,92 |
 | `areas.csv` | notas normalizadas e áreas do radar em 5 variantes |
 | `carga_atp.csv` | (b) e (c) simulados no ATP com a linha carregada: Bergeron reproduz o Python (Vr 0,01 %, perdas 2 %); JMarti não resolve as perdas de 60 Hz |
-| `sens_bergeron.csv` | (e)/(f) com a linha em Bergeron: diferença ≤ 0,05 pu, mesma ordem |
-| `validacao_montador_ssj.csv`, `validacao_atpdraw.csv` | o script reproduz o ATPDraw do professor (0,026 pu) e o caso montado no ATPDraw (0,047 pu com a mesma orientação de transposição) |
+| `robustez_*.csv` | (e)/(f) em Bergeron, com cabo de aço seccionado (`ehs`), fechamento de 0,1 ms (`fino`), outras fases e pontos da falta (`falta`) e Δt = 1 µs (`dt`); `robustez_radar.csv` resume o efeito de cada variante na escolha |
+| `auditoria_*.csv` | conferências independentes do ATP: constantes de linha e regime com falta |
+| `validacao_montador_ssj.csv`, `validacao_atpdraw.csv` | o script reproduz o exemplo do professor (0,026 pu) e os dois projetos do ATPDraw (0,024 pu no pico que define o critério; 0,080 pu nas demais fases, pelo ajuste JMarti próprio do ATPDraw) |
 | `oscilacao_vencedor.csv` | oscilação de 137–139 Hz após o fechamento; sobretensão temporária em (f) de 1,63–1,74 pu |
 
 **Leitura física:**
@@ -103,6 +104,7 @@ Em (e) e (f), a linha é energizada pelos dois terminais. Vence o cenário de ma
    - `python rodar_t2.py atual` e `python rodar_t2.py <cenário>` para cada `.lin`, com e sem `--eq com_linha_CSV` (cada cenário: 68 simulações em ~10 s; os `.pl4` vão para `C:\ATP\work\T2\runs`)
    - `python consolidar_transitorios.py`
    - `python sens_z0.py`
+   - `python robustez.py dt|falta|ehs|bergeron|fino` (o `fino` leva ~20 min) e `python auditoria_linha.py`
    - `python criterios_regime.py`
    - `python radar_t2.py`
    - `python medir_oscilacao.py`
@@ -123,8 +125,8 @@ Em (e) e (f), a linha é energizada pelos dois terminais. Vence o cenário de ma
 
 - **Premissas** (DECISOES.md): carga de 921 MW com fp 0,92; curto no terminal aberto; 3 polos simultâneos; equivalentes sem a linha. Todas declaradas, mas discutíveis.
 - **Convenção do T1:** para-raios (1 OPGW + 1 EHS) e flecha (80 % da do condutor) seguem o STB-65 do professor (`scripts/torres.py`, `lpne_lcc.py`).
-- **Sequência zero dos LCC (z0):** o efeito em (f) foi testado só com Rail.
+- **Sequência zero dos LCC (z0):** caso principal com os dois para-raios contínuos; a EPE parece usar o cabo de aço seccionado (sensibilidade em `robustez_ehs.csv`).
 - **Cabos dentro de uma torre:** (e) e (f) quase não variam entre os cabos de uma mesma torre (< 0,03 pu), e a escolha do cabo vem só dos critérios de regime.
 - **Radar sensível à ordem dos eixos:** o vencedor depende da métrica de desempate. Na ordem do enunciado, com os equivalentes do CSV, ganha a CSH7 Bluejay.
 - **Sem dispositivos de proteção:** não há resistor de pré-inserção nem para-raios ZnO; os valores servem para comparar, não para projetar.
-- **Nunca rodado:** dispersão de polos (estatístico) e curto no meio da linha.
+- **Nunca rodado:** dispersão de polos (estatístico). O curto em outras fases e pontos da linha está em `robustez_falta.csv`.

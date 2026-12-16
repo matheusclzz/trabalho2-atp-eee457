@@ -89,7 +89,9 @@ def figura(d, png, titulo, so=None):
     fig = plt.figure(figsize=(13, 6.2))
     ax = fig.add_subplot(1, 2, 1, projection="polar")
     ax.set_thetagrids(np.degrees(ang), [c[3] for c in CRIT], fontsize=8)
-    ax.xaxis.set_tick_params(pad=14)                     # afasta os rotulos dos eixos (rodada 2 do chat)
+    ax.xaxis.set_tick_params(pad=6)
+    for lab, al in zip(ax.get_xticklabels(), ang):      # rotulos para fora do circulo
+        lab.set_horizontalalignment("left" if np.cos(al) > 0.1 else "right" if np.cos(al) < -0.1 else "center")
     ax.set_ylim(0, 1)
     ax.set_yticks([0.25, 0.5, 0.75, 1.0])
     ax.set_yticklabels(["25%", "50%", "75%", "100%"], fontsize=6, color="gray")
@@ -160,6 +162,43 @@ def main():
     print(out.sort_values("area_pct_principal", ascending=False)[
         ["cenario", "area_pct_principal", "area_pct_csv", "area_pct_fp1", "area_pct_media_ordens", "area_pct_media_ordens_csv"] + [f"s_{k}" for k, *_ in CRIT]].round(3).to_string(index=False))
     print("vencedor principal:", v1, "| sensibilidade CSV:", v2, "| CSH6:", v3)
+
+    robustez(res)
+
+
+def robustez(res):
+    """Resume cada variante: quem vence na ordem de eixos do enunciado, quem vence na area media das 60 ordens e
+    quantas das 60 ordens cada finalista vence. Saida: ../robustez_radar.csv"""
+    import itertools
+    ordens = [(0,) + p for p in itertools.permutations(range(1, N)) if p[0] < p[-1]]
+    var = {"Principal (JMarti, 0,5 ms, fp 0,92)": res["principal"], "fp = 1": res["fp1"],
+           "Equivalentes do CSV do GitHub": res["csv"]}
+    for nome, arq in (("Fechamento de 0,1 em 0,1 ms", "fino"), ("Cabo de aço EAR seccionado", "ehs"),
+                      ("LT em Bergeron", "bergeron")):
+        q = pd.read_csv(RAIZ / f"robustez_{arq}.csv").set_index("cenario")
+        d = tabela("sem_linha_PRINCIPAL")
+        d = d[d.candidato].copy()
+        d["e_pu"], d["f_pu"] = d.cenario.map(q.e_pu), d.cenario.map(q.f_pu)
+        assert d[["e_pu", "f_pu"]].notna().all().all() and len(d) == 19
+        var[nome] = pontuar(d)
+    rows = []
+    for nome, d in var.items():
+        c = d[d.candidato].set_index("cenario")
+        S = {k: [r[f"s_{q}"] for q, *_ in CRIT] for k, r in c.iterrows()}
+        v = {}
+        for o in ordens:
+            b = max(S, key=lambda k: area([S[k][i] for i in o]))
+            v[b] = v.get(b, 0) + 1
+        seg = c.area_media_ordens_pct.drop(c.area_media_ordens_pct.idxmax())
+        rows.append(dict(variante=nome.replace(",", "."), vence_enunciado=c.area_pct.idxmax(),
+                         area_CSH6_Bluejay=c.area_pct["CSH6_Bluejay"], area_CSH7_Bluejay=c.area_pct["CSH7_Bluejay"],
+                         vence_media=c.area_media_ordens_pct.idxmax(), media_CSH6_Bluejay=c.area_media_ordens_pct["CSH6_Bluejay"],
+                         media_CSH7_Bluejay=c.area_media_ordens_pct["CSH7_Bluejay"], segundo_media=seg.idxmax(), media_segundo=seg.max(),
+                         ordens_CSH6_Bluejay=v.get("CSH6_Bluejay", 0), ordens_CSH7_Bluejay=v.get("CSH7_Bluejay", 0),
+                         ordens_outros=60 - v.get("CSH6_Bluejay", 0) - v.get("CSH7_Bluejay", 0)))
+    r = pd.DataFrame(rows).round(4)
+    r.to_csv(RAIZ / "robustez_radar.csv", index=False)
+    print(r.to_string(index=False))
 
 
 if __name__ == "__main__":

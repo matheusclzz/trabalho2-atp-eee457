@@ -1,56 +1,43 @@
-"""Compara o caso montado e rodado no ATPDraw (atpdraw/T2_CSH6_Bluejay.acp; .pl4 gerado pelo ATPDraw com F2)
-com o montador por script, cenario CSH6_Bluejay, equivalentes principais, item (e), fechamento em 16,667 ms.
+"""ATPDraw x script no caso vencedor (500CSH6 6xBluejay, equivalentes principais), itens (e) e (f).
 
-Duas referencias do script:
-  script_pu            : o caso do lote (rodar_t2, varredura k = 0); a LT e energizada pela ponta do trecho a nos
-                         dois casos (orientacao do STB-65 a partir de Pocos);
-  script_mesma_orient  : o script com a mesma orientacao de transposicao do arquivo do professor usado no ATPDraw
-                         (no caso A a fonte fica na ponta do trecho d). Isola o efeito da orientacao.
-Saida: ../validacao_atpdraw.csv
+Projetos montados e rodados (F2) na interface do ATPDraw 7.8:
+  atpdraw/T2_CSH6_Bluejay_item_e.acp : fecha em 17,1667 ms (caso A, Pocos) e 22,6667 ms (caso B, Itajuba)
+  atpdraw/T2_CSH6_Bluejay_item_f.acp : 28,1667 ms (A) e 19,6667 ms (B), fase A em curto franco no terminal aberto
+Sao os piores instantes de cada lado em cenarios/CSH6_Bluejay/resumo.csv. A LT tem a mesma orientacao nos dois
+(trecho a do lado de Pocos). A diferenca que resta e o ajuste JMarti: o ATPDraw usa rotina propria ("Internal
+calculation"), o script usa o JMARTI SETUP do ATP.
+Le os .pl4 em C:/ATP/ATPDraw/ATP (gerados pelo F2). Saida: ../validacao_atpdraw.csv
 """
 import numpy as np
 import pandas as pd
 
-import atp_run
 import montar_t2 as m
 import pl4
-from rodar_t2 import WORK, linha_do_cenario
 
 VB = 408248.29
-CEN = "CSH6_Bluejay"
-
-
-def picos(path, nos):
-    t, s, _ = pl4.ler_pl4(path)
-    k = t >= 1 / 60 - 1e-9
-    return {(no, f): np.abs(s[f"v:{no}{f}"][k]).max() / VB for no in nos for f in "ABC"}
+NOS = {("A", "fonte"): "POCOS", ("A", "aberto"): "ITABR", ("B", "fonte"): "ITAJU", ("B", "aberto"): "POABR"}
 
 
 def main():
-    ad = picos(r"C:/ATP/ATPDraw/ATP/T2_CSH6_Bluejay.pl4", ["POCOS", "ITABR", "ITAJU", "POABR"])
-    v = pd.read_csv(m.RAIZ / "cenarios" / CEN / "varredura.csv")
-    v = v[(v["item"] == "e") & (v.k == 0)]
-    # script com a orientacao do ATPDraw no caso A: o caso B do montador energiza pela ponta d; troca-se o equivalente
-    eq = m.equivalentes()
-    eq_orig = m.equivalentes
-    m.equivalentes = lambda caso=None: {102: eq[1503], 1503: eq[102]}
-    p = m.montar(WORK / "valid_orient" / "o.atp", linha_do_cenario(CEN), 1 / 60, 1 / 60, tmax=0.06)
-    m.equivalentes = eq_orig
-    orient = picos(atp_run.rodar(p), ["BITAJ", "BPABR"])
-    mapa = {("A", "fonte"): ("POCOS", "BITAJ"), ("A", "aberto"): ("ITABR", "BPABR"),
-            ("B", "fonte"): ("ITAJU", None), ("B", "aberto"): ("POABR", None)}
+    v = pd.read_csv(m.RAIZ / "cenarios" / "CSH6_Bluejay" / "varredura.csv")
+    r = pd.read_csv(m.RAIZ / "cenarios" / "CSH6_Bluejay" / "resumo.csv")
     rows = []
-    for (caso, no), (nd, no_or) in mapa.items():
-        for f in "ABC":
-            a = ad[(nd, f)]
-            sc = v[(v.caso == caso) & (v.no == no) & (v.fase == f)].pico_pu.iloc[0]
-            so = orient[(no_or, f)] if no_or else sc          # no caso B a orientacao ja e a mesma
-            rows.append(dict(energiza_por={"A": "Pocos", "B": "Itajuba"}[caso], no=no, fase=f, atpdraw_pu=a,
-                             script_pu=sc, script_mesma_orient_pu=so, dif_pu=a - sc, dif_mesma_orient_pu=a - so))
+    for item in "ef":
+        t, s, _ = pl4.ler_pl4(f"C:/ATP/ATPDraw/ATP/T2_CSH6_Bluejay_item_{item}.pl4")
+        for (caso, no), nd in NOS.items():
+            w = r[(r["item"] == item) & (r.caso == caso) & (r.no == "aberto")].iloc[0]
+            k = t >= round(w.tclose_ms / 1e3, 7) - 1e-9
+            for f in "ABC":
+                if item == "f" and f == "A":
+                    continue
+                a = np.abs(s[f"v:{nd}{f}"][k]).max() / VB
+                sc = v[(v["item"] == item) & (v.k == w.k) & (v.caso == caso) & (v.no == no) & (v.fase == f)].pico_pu.iloc[0]
+                rows.append(dict(item=item, energiza_por={"A": "Pocos", "B": "Itajuba"}[caso], tclose_ms=w.tclose_ms,
+                                 no=no, fase=f, atpdraw_pu=a, script_pu=sc, dif_pu=a - sc))
     df = pd.DataFrame(rows).round(4)
     df.to_csv(m.RAIZ / "validacao_atpdraw.csv", index=False)
     print(df.to_string(index=False))
-    print("max |dif| = %.3f pu; com a mesma orientacao = %.3f pu" % (df.dif_pu.abs().max(), df.dif_mesma_orient_pu.abs().max()))
+    print("max |dif| = %.3f pu" % df.dif_pu.abs().max())
 
 
 if __name__ == "__main__":

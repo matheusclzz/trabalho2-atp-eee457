@@ -72,3 +72,11 @@ Grandezas:
 - **Desvio de z0 (r0 +12 %, x0 −5 %):** aceito, com a condição de rodar (f) com 2 OPGW e com 2 EHS, só com os equivalentes principais. Se a ordem CST4 < CSH2 < CSH6 < CSH7 mudar, parar.
 - **Linha atual:** fica **fora da normalização**. Aparece na tabela de critérios e no radar como contorno tracejado de referência, na escala dos candidatos, cortado em [0, 1].
 - **Relatório:** os valores de (e) e (f) foram simulados sem resistor de pré-inserção e sem para-raios de ZnO, como no exemplo do professor. Servem para comparar as alternativas, não para dimensionar o projeto.
+
+---
+
+## Auditoria de 15/12/2026: correções às decisões
+
+- **z0 (corrige a D7 e a revisão acima):** a EPE **especifica** os para-raios (seção 3.5 e Anexo 6.1 da NT: OPGW 13,3 mm, 0,698 Ω/km; aço EAR 3/8", 4,1889 Ω/km) e o solo (1000 Ω·m). São os mesmos que usamos. O desvio de r0 (+12 %) e x0 (−5 %) vem de considerarmos o cabo de aço contínuo. Com ele seccionado, r0 e x0 ficam a até 2,3 % da EPE nos 19 cenários (`robustez_ehs.csv`). O caso principal continua com os dois para-raios contínuos, como no exemplo do professor; o seccionado é sensibilidade.
+- **Linha atual do STB-65:** os cartões F2 (102–1503) usam para-raios segmentados (ISEG = 1). Por isso z0 ≈ 0,198 + j1,537 Ω/km na matriz do professor. Não é "z0 da tabela", como estava no diário de 12/12.
+- **Vencedor:** na ordem de eixos do enunciado, CSH6 Bluejay e CSH7 Bluejay empatam na prática, e quem fica em primeiro muda com a hipótese (ver `robustez_radar.csv`). O critério de desempate (área média nas 60 ordens dos eixos) está mantido.

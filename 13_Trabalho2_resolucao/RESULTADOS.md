@@ -181,3 +181,38 @@
   - `validar_atpdraw.py` → `validacao_atpdraw.csv`: ATPDraw × script com fechamento em 16,67 ms dá diferença máxima de 0,089 pu por fase. A causa é a orientação da transposição: no `.acp` do professor, o caso A energiza pela ponta d. Com a mesma orientação, a diferença cai para 0,047 pu.
   - Observação: o ATPDraw manteve os nomes de nó antigos da fonte e do disjuntor (SSFON, SSLT etc.) onde houve conflito de nomes. Eletricamente é o mesmo circuito.
 - Relatório: nova Seção 3.4 (ATPDraw: 2 figuras e a validação), conferência de (b)/(c) no ATP na Seção 6 e sensibilidade Bergeron na Seção 5.3. Agora tem 12 páginas, 11 tabelas e 8 figuras. `ENVIO_Trabalho2` regenerado; o anexo inclui `atpdraw/` e os novos CSVs.
+
+## 15–16/12/2026 — Auditoria completa (pedido do Matheus antes de fechar)
+
+**Conferido por caminho independente, sem divergência:**
+- GitHub do professor: nenhum commit novo (último `8b1ca11`).
+- Tabelas do Desafio2 × PDF da EPE: 29 linhas (CSH1, CSH2, CSH6, CSH7, CST4), todas iguais.
+- SIL, critérios (a)–(d), notas e áreas do radar recalculados só a partir dos CSVs de entrada: iguais.
+- Constantes de linha com cálculo próprio (`auditoria_linha.py`): seq. + a até 0,07 % do ATP, seq. 0 a até 1,3 %.
+- Regime de (f) por componentes simétricas, sem ATP: a até 0,004 pu do ATP.
+- Os 96 `.atp` de pior caso do anexo, rodados de novo (`conferir_anexo.py`): a até 0,00005 pu do CSV. Rodam também no `tpbigm`.
+- Exemplo S. Simão–Jaguara com os `.pch` do professor no nosso solver: 2,262/2,202/2,156 e 2,568/1,932/2,160, os valores do PDF.
+
+**Erros encontrados e corrigidos:**
+1. **O item (f) não existia no ATPDraw.** Só havia o (e). Agora há dois projetos, `T2_CSH6_Bluejay_item_e.acp` e `T2_CSH6_Bluejay_item_f.acp`, cada um com os dois lados, no pior instante de cada lado. O antigo `T2_CSH6_Bluejay.acp` saiu da pasta.
+2. Nomes de nó do exemplo (SSFON, JALT...) trocados por POFON, POCOS, POLT, ITABR, ITFON, ITAJU, ITLT e POABR.
+3. **Validação ATPDraw × script refeita.** A frase "0,047 pu com a mesma orientação" estava errada: no caso B a orientação não era a mesma. Com a LT orientada igual (trecho a em Poços), a diferença é de até 0,024 pu no pico que define cada critério e de até 0,080 pu nas demais fases. A causa é o ajuste JMarti próprio do ATPDraw (Internal calculation), e não "os para-raios eliminados", como eu havia escrito em 13/12.
+4. **Para-raios:** eu afirmava que a EPE não os especifica. Ela especifica (seção 3.5 e Anexo 6.1), e são os que usamos. O desvio de z0 vem de considerar o cabo de aço contínuo; seccionado, r0 e x0 ficam a até 2,3 % da EPE.
+5. **Diário de 12/12:** a Yn do professor não "usa z0 da tabela". Os cartões F2 têm para-raios segmentados (ISEG = 1). Os equivalentes não mudam, porque a série saiu da própria Yn.
+6. `.atp` gerados com fim de linha `\r\r\n`: corrigido na origem e nos 97 arquivos já gravados.
+7. r₁, x₁ e b₁ da linha atual apareciam no relatório com arredondamento falso (0,01960 em vez de 0,01964).
+8. `sens_bergeron` (3 cenários) substituído por `robustez_bergeron.csv` (19 + atual).
+
+**Robustez (`robustez.py`, ~9 700 simulações):**
+
+| Variante | Muda (e) | Muda (f) | Maior área, ordem do enunciado | Maior área média (60 ordens) |
+|---|---|---|---|---|
+| Referência | | | CSH6 Bluejay 50,3 × 50,0 CSH7 Bluejay | CSH6 Bluejay 49,2 × 40,0 |
+| fp = 1 | | | CSH6 60,3 × 50,0 | CSH6 56,3 × 40,0 |
+| Equivalentes do CSV | −0,30 a −0,18 | −0,48 a −0,39 | CSH7 50,0 × 49,1 | CSH6 50,0 × 40,0 |
+| Fechamento de 0,1 ms | até +0,002 | até +0,005 | CSH6 50,1 × 50,0 | CSH6 49,0 × 40,0 |
+| Cabo de aço seccionado | −0,067 a +0,068 | −0,048 a +0,020 | CSH7 53,8 × 49,9 | CSH6 48,7 × 45,9 (Ortolan e Bluejay empatados) |
+| Bergeron | −0,081 a −0,003 | −0,060 a +0,030 | CSH7 50,0 × 45,9 | CSH6 44,8 × 40,0 |
+
+- Curto em outra fase, no meio ou no início da LT: (f) muda até 0,06 pu e a ordem das torres se mantém. Δt = 1 µs: sem mudança.
+- **Conclusão:** a CSH6 6×Bluejay tem a maior área no caso de referência, que é o critério do enunciado, mas é um empate técnico com a CSH7 6×Bluejay. O relatório agora diz isso e justifica o desempate pela área média.

@@ -21,7 +21,7 @@ def _rodar(conds, nome):
     L += ["BLANK CARD ENDING CONDUCTOR CARDS",
           "    1.E3       60.          111111111111         1.                 1",
           "BLANK CARD ENDING FREQUENCY CARDS", "BLANK CARD ENDING LINE CONSTANT", "BEGIN NEW DATA CASE", "BLANK"]
-    (PASTA / f"{nome}.atp").write_text("\r\n".join(L) + "\r\n", encoding="ascii")
+    (PASTA / f"{nome}.atp").write_bytes(("\r\n".join(L) + "\r\n").encode("ascii"))
     env = dict(os.environ, GNUDIR=str(SOLVER.parent) + "\\")
     subprocess.run([str(SOLVER), "both", f"{nome}.atp", "s", "-R"], cwd=PASTA, env=env,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -7,7 +7,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 ENVIO = RAIZ.parent / "ENVIO_Trabalho2"
 NOME = "Trabalho2_Desempenho_LT500_Pocos_Itajuba"
 CSVS = ["sil_cenarios.csv", "equivalentes.csv", "validacao_lcc.csv", "regime.csv", "transitorios.csv", "sens_z0.csv",
-        "criterios_regime.csv", "areas.csv", "oscilacao_vencedor.csv", "carga_atp.csv", "sens_bergeron.csv",
+        "criterios_regime.csv", "areas.csv", "oscilacao_vencedor.csv", "carga_atp.csv", "robustez_bergeron.csv", "robustez_ehs.csv",
+        "robustez_fino.csv", "robustez_falta.csv", "robustez_dt.csv", "robustez_radar.csv", "auditoria_constantes.csv",
+        "auditoria_regime_f.csv",
         "validacao_montador_ssj.csv", "validacao_atpdraw.csv"]
 
 anexo = ENVIO / "Anexo_simulacoes_ATP"
@@ -45,11 +47,17 @@ Conteudo
     areas.csv              : notas normalizadas e areas do radar (todas as variantes)
     oscilacao_vencedor.csv : frequencia, amortecimento e sobretensao temporaria do cenario vencedor
     carga_atp.csv          : criterios (b) e (c) simulados no ATP com a linha carregada (JMarti e Bergeron)
-    sens_bergeron.csv      : (e) e (f) com a linha em Bergeron (sensibilidade ao modelo de linha)
+    robustez_*.csv         : (e) e (f) com a linha em Bergeron, com o cabo de aco seccionado (ehs), com fechamento de
+                             0,1 em 0,1 ms (fino), com a falta em outras fases e pontos (falta) e com dt = 1 us (dt);
+                             robustez_radar.csv resume o efeito de cada variante na escolha
+    auditoria_*.csv        : conferencias independentes do ATP (constantes de linha e regime com falta)
     validacao_montador_ssj.csv : montador por script x ATPDraw do professor (exemplo S. Simao-Jaguara)
     validacao_atpdraw.csv  : caso vencedor rodado no ATPDraw x script
-    atpdraw/               : projeto ATPDraw do caso vencedor (T2_CSH6_Bluejay.acp) e os arquivos que o ATPDraw
-                             gerou (.atp, .pch, .lis); o .atp usa $INSERT dos .pch em C:\\ATP\\ATPDraw\\ATP\\
+    atpdraw/               : projetos ATPDraw 7.8 do caso vencedor (500CSH6 6xBluejay), cada um com a energizacao
+                             por Pocos e por Itajuba:
+        T2_CSH6_Bluejay_item_e.acp : energizacao sem defeito
+        T2_CSH6_Bluejay_item_f.acp : energizacao com a fase A em curto no terminal aberto
+        (.atp autocontido e .lis de cada um; CSH6_Bluejay.alc = dados do LCC)
     cenarios/<cenario>/    : um por cenario (atual = linha 3xRail do STB-65; <config>_<cabo> = alternativas;
                              sufixo _csv = equivalentes do CSV do GitHub; _2OPGW/_2EHS = sensibilidade de para-raios)
         pior_e.atp  : energizacao no pior instante de fechamento (item e)
@@ -63,5 +71,5 @@ Como rodar
 - Pela linha de comando: definir GNUDIR=<pasta do solver>\\ e rodar  tpgigm.exe both <arquivo>.atp s -R
 - Os .atp sao autocontidos (blocos JMarti incluidos, sem $INSERT).
 """
-(ENVIO / "LEIA-ME.txt").write_text(LEIA.replace("\n", "\r\n"), encoding="ascii")
+(ENVIO / "LEIA-ME.txt").write_bytes(LEIA.replace("\n", "\r\n").encode("ascii"))
 print(ENVIO, n, "arquivos de cenario")

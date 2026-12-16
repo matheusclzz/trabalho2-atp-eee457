@@ -52,7 +52,7 @@ def montar(saida: Path, linha: str):
     L += ["/OUTPUT", "  SFONTASFONTBSFONTCRCARGARCARGBRCARGC",
           "BLANK BRANCH", "BLANK SWITCH", "BLANK SOURCE", "BLANK OUTPUT", "BLANK PLOT", "BEGIN NEW DATA CASE", "BLANK"]
     saida.parent.mkdir(parents=True, exist_ok=True)
-    saida.write_text("\r\n".join(L) + "\r\n", encoding="latin1")
+    saida.write_bytes(("\r\n".join(L) + "\r\n").encode("latin1"))
     return saida
 
 
@@ -62,7 +62,7 @@ def _bergeron_pch(cards, km, nome):
     L = ["BEGIN NEW DATA CASE", "LINE CONSTANTS", "$ERASE", "BRANCH  IN_001OUT001IN_002OUT002IN_003OUT003", "METRIC"]
     L += cards + ["BLANK CARD ENDING CONDUCTOR CARDS", lj._freq_cards(km)[0], "$PUNCH",
                   "BLANK CARD ENDING FREQUENCY CARDS", "BLANK CARD ENDING LINE CONSTANT", "BEGIN NEW DATA CASE", "BLANK"]
-    (pasta / f"{nome}.atp").write_text("\r\n".join(L) + "\r\n", encoding="ascii")
+    (pasta / f"{nome}.atp").write_bytes(("\r\n".join(L) + "\r\n").encode("ascii"))
     env = dict(os.environ, GNUDIR=str(lj.SOLVER.parent) + "\\")
     subprocess.run([str(lj.SOLVER), "both", f"{nome}.atp", "s", "-R"], cwd=pasta, env=env,
                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
