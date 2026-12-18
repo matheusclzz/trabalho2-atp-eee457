@@ -1,0 +1,57 @@
+﻿# Revisão técnica do Trabalho 2 — 500CSH7 com 6 × Bluejay
+
+A CSH7 é a primeira colocada entre as 19 alternativas elegíveis quando os equivalentes publicados pelo professor são adotados e os seis eixos seguem a ordem do enunciado. A área é **50,00%**, seguida por **49,05%** da CSH6 com o mesmo cabo. O PDF `Trabalho2_final.pdf` em Downloads e o DOCX/PDF publicados no GitHub ainda concluem pela CSH6. As correções abaixo são para a revisão desses documentos.
+
+A referência do grupo é o commit `b4b0ce4e08eafafcafdf8088bb4e48518b2a7ae5`. A postagem do Classroom em `08_Github_da_disciplina/00_POSTAGEM.txt` indica que as impedâncias terminais publicadas devem ser usadas. O enunciado deixa a escolha da configuração aberta e determina a maior área como critério de seleção. A Tabela 4-21 do professor permite calcular a SIL da 500CSH7. A escolha da CSH7 para a LT 102–1503 resulta do radar. A referência à CSH7 6 × Rail como exemplo no índice se refere ao Trabalho 1.
+
+## Conferência do enunciado
+
+| Requisito | Resultado e fonte |
+|---|---|
+| LT original e SIL | STB-65, barras 102 e 1503, 500 kV, 140 km, circuito simples, 3 × Rail. O PDF da rede fornece x₁ = 0,34107 Ω/km e b₁ = 4,62429 µS/km. Zc = √(x₁/b₁) = 271,5809 Ω, com b₁ em S/km. SIL = 500²/Zc = **920,536 MW**. |
+| Seleção de LPNE | Recorte adotado pelo grupo de SIL ≥ 1,30 × 920,536 = 1.196,70 MW e circuito simples. São 3 CSH2, 3 CST4, 8 CSH6 e 5 CSH7. Os três casos CDV4 passam o limiar de SIL, mas são de configuração de circuito duplo. O recorte de 30% é uma premissa do grupo. |
+| Circuito no ATPDraw | Dois projetos novos, um por item. Cada projeto contém as duas energizações independentes. Cada uma usa fonte trifásica de 500 kV entre fases e 60 Hz atrás de LINERL3S, disjuntor e quatro trechos JMarti de 23,33/46,67/46,67/23,33 km, com ordens ABC/BCA/CAB/ABC. Conferi os oito LCC por projeto e os 18 subcondutores e dois cabos para-raios, comparando coordenadas, alturas e resistências com o arquivo de entrada da CSH7. |
+| Equivalentes | `stb65_Zcc_60Hz_semcargas.csv` do professor, linhas 102 e 1503, sem cargas da rede. Poços: Z₁ = 6,39351 + j98,25790 Ω e Z₀ = 69,57980 + j357,18200 Ω. Itajubá: Z₁ = 7,11426 + j107,58300 Ω e Z₀ = 80,04130 + j395,53200 Ω. Conferi R e L no .atp exportado, com L = X/(2π × 60). A tabela sem cargas inclui a linha original no cálculo das impedâncias da rede. A alternativa de recalcular sem a LT é tratada como sensibilidade. |
+| (a) Ampacidade | **4.000 A** em condição normal, igual à CSH6 Bluejay, segundo a tabela Desafio2. São cerca de 3.464 MVA a 500 kV. Os 2.392,5 A da linha atual são uma estimativa proporcional ao número de subcondutores e servem de referência. |
+| (b) Perfil de tensão | **4,69183%** de queda aproximada para a CSH7, contra 5,32900% da CSH6 e 8,50670% da atual, a 921 MW e fp 0,92 indutivo. Corrente de referência 1.155,956 A. O perfil por quadripolo tem condições de contorno próprias e seus resultados devem ser apresentados como complemento à métrica do radar. |
+| (c) Perdas | **5,72442 MW** na CSH7 e na CSH6 Bluejay, contra 11,02232 MW da atual, pelas perdas I²R com corrente fixa. A igualdade vale para esse cálculo. Na validação com carga de impedância constante, o modelo Bergeron dá 4,8712 e 4,8418 MW, respectivamente, sob carregamentos efetivos diferentes. O JMarti deu perda negativa para a CSH7 nesse teste e foi usado para transitórios e para a conferência da tensão, com as perdas verificadas pelo Bergeron. |
+| (d) Potência máxima | **9.418,324 MW**, contra 8.168,867 MW da CSH6 e 5.235,624 MW da atual. É o indicador teórico V²/(x₁ℓ), conforme o material do professor. Destaque em separado a ampacidade de 4.000 A para evitar interpretar 9.418 MW como capacidade operacional da linha ou do sistema. |
+| (e) Energização normal | **2,1818 pu** por Poços e **2,2491 pu** por Itajubá, máximos medidos no terminal remoto. |
+| (f) Energização sob curto | **2,9843 pu** por Poços e **3,0428 pu** por Itajubá. A fase A no terminal remoto está em curto franco à terra antes da manobra. O critério usa os picos nas fases sãs B e C. |
+| Maior área | Após normalização min–max nos 19 candidatos, inverter b, c, e, f e calcular 100 × Σ(sᵢsᵢ₊₁)/6 na ordem do enunciado. A CSH7 Bluejay recebe [1, 1, 1, 1, 0, 0], com empates em ampacidade e perdas, e tem área de 50,00%. A linha atual aparece como referência fora da normalização. |
+
+A potência natural da CSH7 com 6 × Bluejay é **1.699,001 MW** (Zc = 147,1453 Ω), cerca de **84,6%** acima da atual. A CSH6 Bluejay tem SIL de **1.474,945 MW**, cerca de **60,2%** acima da atual. As tensões de transitório são dadas em pu sobre a tensão de pico fase-neutro de **408,248 kV**.
+
+## Evidência numérica e sensibilidade
+
+- Conferência independente das 20 linhas de regime, 19 candidatos e referência, a partir de r₁, x₁, b₁ e ampacidade. Recalculei SIL, corrente, queda, perdas, potência máxima e ranking. As 40 varreduras originais, em dois conjuntos de equivalentes, fornecem 320 máximos por terminal, item e ponto de medição. Todos foram reconferidos.
+- Reexecução local com os equivalentes do professor de **1.360 simulações** (20 × 2 × 34). Cada simulação contém as duas direções. As 16.320 medições concordaram com o CSV publicado até 0,000005 pu. Usando máximos antes de arredondar na normalização, a área da CSH6 é **49,04%**, frente a **49,05%** na tabela publicada e recalculada com os picos arredondados. A CSH7 fica em **50,00%** nos dois procedimentos.
+- Refinamento local para as duas finalistas, com passo de integração de 1 µs e incrementos de 0,1 ms no fechamento vizinho aos maiores picos da malha publicada. O maior (e) da CSH7 ficou em **2,24919 pu**. O maior (f) foi **3,04411 pu**, por Itajubá em 28,2667 ms. Substituindo os picos das finalistas pelo refinamento local, mantendo a malha original para os demais, a CSH7 permanece em **50,00%**, e a CSH6 fica em **49,02%**. A tabela principal e os projetos de validação mantêm a malha comum de 0,5 ms para comparação entre as 19 opções.
+- Reexecução em vazio dos 20 cenários com o CSV do professor e comparação contra o quadripolo. Maior desvio nos 80 resultados **0,203%**. Na CSH7, tensão no terminal aberto em regime de **1,15837 pu** por Poços e **1,17392 pu** por Itajubá. Na CSH6, **1,13665/1,14955 pu**. Na atual, **1,08924/1,09665 pu**. O Ferranti de linha isolada na CSH7 é cerca de **1,01649 pu** no modelo usado para a conferência.
+- Nos .acp, as simulações executadas pelo ATPDraw confirmaram os quatro picos da tabela. Foram conferidos os arquivos .pl4, o tempo de 200 ms, o passo de 2 µs, o fechamento e a posição do curto. Atualizei os textos internos herdados da linha de São Simão–Jaguara e as capturas. Os .atp exportados também foram testados com os oito .pch ao lado.
+- Com os equivalentes recalculados sem a LT, a CSH6 obtém **50,33%** e a CSH7 **50,01%**. A área média nas 60 ordens dos eixos com o CSV é **49,95% para a CSH6** e **40,00% para a CSH7**. Mantenha essa média como sensibilidade à ordem. Trocar a função de escolha pela média reintroduziria a vitória da CSH6.
+- Na CSH7, os parâmetros de sequência positiva do LCC diferem em menos de **0,1%** dos parâmetros da tabela EPE. Em sequência zero, os desvios são **+12,49% em r₀** e **−5,47% em x₀**. A hipótese de continuidade dos cabos para-raios deve aparecer no modelo. A sensibilidade com cabo de aço seccionado é do estudo anterior e usa os equivalentes recalculados sem a linha. A análise de fases da falta, localização, Bergeron, fator de potência e ordem dos eixos deve identificar a hipótese-base de cada teste.
+- Os picos da CSH7 são os mais altos entre os candidatos do estudo. A escolha é multicritério e condicionada ao modelo, sem pré-inserção, fechamento controlado ou para-raios ZnO. O exemplo econômico do PDF antigo é aritmeticamente coerente sob as hipóteses declaradas (5,30 MW × 4.000 h × R$ 250/MWh ≈ R$ 5,3 milhões/ano), porém não distingue as finalistas e não mede custo total de implantação.
+
+## O que substituir no PDF e no DOCX da entrega
+
+1. **Objetivo, resumo e conclusão.** Adotar a CSH7 Bluejay como escolhida com o CSV do professor. Usar 920,536 MW na referência, 1.699,001 MW e 1,846 vez na escolhida. Explicitar que a CSH6 vence na sensibilidade com a retirada da LT.
+2. **Circuito e equivalentes.** Usar as duas capturas de `ATPDraw`, valores terminais de `equivalentes_professor_102_1503.csv` e geometria de `geometria_csh7.png` ou a tabela de coordenadas. Substituir as figuras antigas da CSH6 e atualizar a legenda do modelo.
+3. **Regime.** Substituir o perfil por `perfil_tensao_csh7.png` e a tabela dos níveis em vazio por `regime_vazio_csv_professor.csv`. Separar a queda aproximada do radar das grandezas do quadripolo e da simulação com carga de impedância constante.
+4. **Transitórios e validação.** Substituir as figuras de fechamento e de ondas por `varredura_fechamento_csh7.png` e `ondas_terminais_remotos_csh7.png`. Adotar `validacao_atpdraw_csh7.csv` na tabela do ATPDraw. Remover a antiga discrepância de 0,012–0,024 pu da CSH6 dessa tabela, pois os projetos da CSH7 reproduzem o lote a quatro casas decimais.
+5. **Radar, tabelas e discussão técnica.** Usar `radar_principal_csh7.png` e o CSV correspondente na seção principal. Usar `comparacao_atual_csh6_csh7.csv` na tabela comparativa, inclusive na discussão de isolamento. Os máximos da linha atual no caso principal são **2,1427 e 2,7010 pu**, e os da CSH6 **2,1152 e 2,9508 pu**. A CSH6 tem pico de energização normal menor que o da linha atual com estes equivalentes. A figura do radar com a CSH6 vencedora vai na sensibilidade.
+6. **Anexos.** Empacotar os dois .acp novos e seus .atp, .pch, .pl4, .lis, capturas e CSV de validação. Os .acp da CSH6 devem aparecer apenas se forem identificados como referências da versão anterior. Conferir o PDF exportado, incluindo resumo, conclusão, títulos, legendas e links, contra os valores deste documento.
+
+### Texto-base para a conclusão
+
+Com as impedâncias terminais de sequência positiva e zero do CSV publicado pelo professor e a ordem dos seis critérios do enunciado, a 500CSH7 com 6 × Bluejay obteve a maior área do radar entre as 19 alternativas analisadas: 50,00%, frente a 49,05% da 500CSH6 com 6 × Bluejay. Sua potência natural é 1.699,0 MW, 84,6% superior à da LT original. A queda de tensão aproximada passa de 8,51% para 4,69%, e as perdas resistivas calculadas de 11,02 para 5,72 MW, no mesmo carregamento de referência. Os projetos ATPDraw confirmaram máximos de 2,2491 pu na energização normal e 3,0428 pu na energização com uma fase em curto, ambos energizando por Itajubá. A classificação depende dos equivalentes: recalculando-os após retirar a LT original da rede, a CSH6 passa à frente por 50,33% a 50,01%.
+
+## Fontes
+
+- [Enunciado e exemplo do radar](https://github.com/matheusclzz/trabalho2-atp-eee457/tree/main/09_TRABALHO_2_Enunciado)
+- [Postagem sobre o GitHub e os equivalentes](https://github.com/matheusclzz/trabalho2-atp-eee457/blob/main/08_Github_da_disciplina/00_POSTAGEM.txt)
+- [STB-65 do professor, Tabela 2-1](https://github.com/acslima/EEE457/blob/main/sistema_teste/STB65/stb-65.pdf)
+- [Impedâncias terminais sem cargas](https://github.com/acslima/EEE457/blob/main/sistema_teste/STB65_equivalentes/stb65_Zcc_60Hz_semcargas.csv)
+- [Tabela da 500CSH7](https://github.com/acslima/EEE457/blob/main/data/Desafio2/Table_4-21_500CSH7.csv)
+- [Fórmulas do professor](https://github.com/acslima/EEE457/blob/main/intro_notebooks/cinco_criterios.md)
+

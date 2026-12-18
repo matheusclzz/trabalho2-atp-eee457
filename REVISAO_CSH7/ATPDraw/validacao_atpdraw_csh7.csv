@@ -1,0 +1,5 @@
+item,caso,terminal_energizado,t_fechamento_ms,pico_terminal_aberto_pu,fase
+e,A,Pocos de Caldas,25.6667,2.1818,A
+e,B,Itajuba,28.1667,2.2491,C
+f,A,Pocos de Caldas,28.1667,2.9843,C
+f,B,Itajuba,28.1667,3.0428,C

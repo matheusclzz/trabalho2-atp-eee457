@@ -1,0 +1,4 @@
+cenario,cabo,SIL_MW,a_ampacidade_A,b_dV_pct,c_perdas_MW,d_Pmax_MW,e_Pocos_aberto_pu,e_Itajuba_aberto_pu,f_Pocos_aberto_pu,f_Itajuba_aberto_pu,e_pu,f_pu
+atual,3 x Rail,920.536,2392.5,8.5067,11.02232,5235.62402,2.1427,2.1047,2.6942,2.701,2.1427,2.701
+CSH6_Bluejay,6 x Bluejay,1474.94514,4000.0,5.329,5.72442,8168.86681,2.0145,2.1152,2.7911,2.9508,2.1152,2.9508
+CSH7_Bluejay,6 x Bluejay,1699.0007,4000.0,4.69183,5.72442,9418.32429,2.1818,2.2491,2.9843,3.0428,2.2491,3.0428
